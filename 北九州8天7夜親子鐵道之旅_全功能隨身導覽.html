@@ -1,0 +1,3462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <title>北九州 8天7夜親子鐵道之旅 · 全功能隨身導覽</title>
+  <style>
+    /* ==================== DESIGN TOKENS & BASE ==================== */
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.55;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* ==================== HEADER ==================== */
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+      color: #fff;
+      padding: 18px 16px 14px;
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: clamp(1.15rem, 4.2vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .header-sub {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hdr-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.15s;
+    }
+
+    .hdr-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .hdr-btn.collab {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: rgba(167, 243, 208, 0.65);
+    }
+
+    .sync-status-bar {
+      max-width: 1060px;
+      margin: 10px auto 0;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.92);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sync-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .sync-dot.online { background: #34d399; box-shadow: 0 0 8px #34d399; }
+    .sync-dot.saving { background: #fbbf24; }
+    .sync-dot.offline { background: #f87171; }
+
+    .collab-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .collab-uid {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 9px;
+      word-break: break-all;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+
+    /* ==================== STICKY MAIN NAV (1.5x ENLARGED) ==================== */
+    .nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-tabs {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+
+    /* ==================== MAIN CONTAINER ==================== */
+    .main-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px 12px 64px;
+      width: 100%;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ==================== DAY TABS & TIMELINE ==================== */
+    .day-tabs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .day-tab {
+      flex: 0 0 auto;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 14px;
+      text-align: left;
+      cursor: pointer;
+      min-width: 132px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: all 0.15s;
+    }
+
+    .day-tab .d-num {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .day-tab .d-meta {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .day-tab.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+    }
+
+    .day-tab.active .d-meta {
+      color: #cbd5e1;
+    }
+
+    .day-header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .day-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .day-date-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .day-main-title {
+      margin: 4px 0 6px;
+      font-size: clamp(1.15rem, 4.2vw, 1.45rem);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .day-hotel {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .pass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .pass-pill.neutral {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .plan-switch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .plan-switch-btn {
+      flex: 1 1 180px;
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+
+    .plan-switch-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .tl-title {
+      margin: 0 0 6px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tl-desc {
+      margin: 0 0 10px;
+      font-size: 0.93rem;
+      color: #334155;
+      white-space: pre-line;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+    }
+
+    .tag-chip.green {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+
+    .tag-chip.blue {
+      background: #eff6ff;
+      color: #1e40af;
+      border-color: #bfdbfe;
+    }
+
+    .tag-chip.amber {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+
+    .btn-outline.map {
+      border-color: #93c5fd;
+      color: #1d4ed8;
+      background: #f8fbff;
+    }
+
+    .btn-outline.sv {
+      border-color: #5eead4;
+      color: #0f766e;
+      background: #f0fdfa;
+    }
+
+    .btn-outline:hover {
+      filter: brightness(0.96);
+    }
+
+    /* ==================== SECTION CARDS ==================== */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      width: 100%;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-desc {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== CHECKLIST ==================== */
+    .check-group {
+      margin-bottom: 16px;
+    }
+
+    .check-group-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: var(--surface-soft);
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      opacity: 0.65;
+      background: #f1f5f9;
+    }
+
+    .check-item.done .check-text {
+      text-decoration: line-through;
+    }
+
+    .check-text {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .check-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    /* ==================== SEAT RESERVATIONS ==================== */
+    .quota-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .quota-banner.over {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .seat-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      width: 100%;
+    }
+
+    .seat-card.selected {
+      border-color: var(--primary);
+      background: #fbfdff;
+    }
+
+    .seat-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .seat-head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .seat-head input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .seat-route {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .seat-badge {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 8px 0 4px;
+    }
+
+    .form-input, .form-select, textarea.auto-grow {
+      width: 100%;
+      max-width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .form-select {
+      white-space: normal;
+      text-overflow: ellipsis;
+    }
+
+    .full-option-preview {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      font-size: 0.84rem;
+      color: #1e293b;
+      word-break: break-word;
+      white-space: normal;
+    }
+
+    textarea.auto-grow {
+      resize: none;
+      overflow: hidden;
+      min-height: 40px;
+      line-height: 1.45;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .seat-tip {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: #475569;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    /* Official JR Form Table */
+    .jr-sheet-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      background: #fff;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .jr-sheet-header {
+      text-align: center;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .jr-sheet-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .jr-sheet-table th, .jr-sheet-table td {
+      border: 1px solid #334155;
+      padding: 7px 6px;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .jr-sheet-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+    }
+
+    /* ==================== BUDGET & EXPENSE CARDS (iPHONE ADAPTED + 8-DIGIT AMOUNT) ==================== */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 2px;
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .config-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .config-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .num-small {
+      width: 72px;
+      padding: 6px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* Strict 8-digit width for ALL monetary inputs */
+    .money-input {
+      width: 112px;
+      max-width: 112px;
+      padding: 8px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      background: #fff;
+    }
+
+    .money-subtotal {
+      display: inline-block;
+      width: 112px;
+      max-width: 112px;
+      padding: 8px 8px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .expense-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+      width: 100%;
+    }
+
+    .expense-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .item-index-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .expense-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .expense-money-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      margin-top: 4px;
+    }
+
+    .money-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger-sm {
+      appearance: none;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==================== JAPANESE PHRASEBOOK ==================== */
+    .jp-search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .jp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .jp-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .jp-scene {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    .jp-zh {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .jp-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      word-break: break-word;
+    }
+
+    .jp-romaji {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    .jp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-speak {
+      flex: 1 1 auto;
+      appearance: none;
+      border: 1.5px solid #93c5fd;
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-speak.playing {
+      background: #1d4ed8;
+      color: #fff;
+    }
+
+    .btn-zoom {
+      flex: 1 1 auto;
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==================== CENTERED MODALS (ALL ZOOM VIEWS CENTERED) ==================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      color: var(--text);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      margin: auto;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      appearance: none;
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .big-jp-display {
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .big-jp-main {
+      font-size: clamp(1.55rem, 6vw, 2.5rem);
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.4;
+      margin: 14px 0;
+      word-break: break-word;
+    }
+
+    .big-jp-zh {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .big-jp-romaji {
+      font-size: 0.92rem;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+
+    .sv-frame {
+      width: 100%;
+      height: 60vh;
+      min-height: 320px;
+      border: 0;
+      border-radius: 12px;
+      background: #e2e8f0;
+    }
+
+    /* ==================== TOAST ==================== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 300;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .nav-btn {
+        padding: 11px 17px;
+        font-size: 1.08rem;
+      }
+      .jp-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Persistent audio element for iOS silent-mode media playback -->
+  <audio id="jpTtsAudio" playsinline preload="none" style="display:none;"></audio>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="header-title">北九州 8天7夜親子鐵道之旅 · 全功能隨身導覽</h1>
+        <p class="header-sub">2027/01/21 (四) ～ 01/28 (四) · 2大1國中生 · ホテルルートイン熊本駅前連住7晚</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="hdr-btn collab" id="btnCollabModal">👥 同行共編</button>
+        <button type="button" class="hdr-btn" id="btnExportJson">💾 匯出備份 (.json)</button>
+        <button type="button" class="hdr-btn" id="btnImportJson">📂 匯入備份</button>
+        <input type="file" id="importFileInput" accept="application/json,.json" style="display:none;" />
+      </div>
+    </div>
+    <div class="sync-status-bar" id="syncStatusBar">
+      <span><span class="sync-dot" id="syncDot"></span><span id="syncStatusText">本機自動儲存就緒</span></span>
+      <span id="syncLastEditText">房間：kyushu-2027-family</span>
+    </div>
+  </header>
+
+  <nav class="nav-wrapper" aria-label="主導覽選單">
+    <div class="nav-tabs" id="mainNavTabs">
+      <button type="button" class="nav-btn active" data-tab="tab-timeline">📅 每日時間軸</button>
+      <button type="button" class="nav-btn" data-tab="tab-checklist">📋 行前提醒</button>
+      <button type="button" class="nav-btn" data-tab="tab-seats">💺 指定席劃位單</button>
+      <button type="button" class="nav-btn" data-tab="tab-transport">💴 交通費與IC卡</button>
+      <button type="button" class="nav-btn" data-tab="tab-food">🍜 餐費與購物費用</button>
+      <button type="button" class="nav-btn" data-tab="tab-jp-airport">✈️ 機場日文(30)</button>
+      <button type="button" class="nav-btn" data-tab="tab-jp-transit">🚆 交通日文(30)</button>
+      <button type="button" class="nav-btn" data-tab="tab-jp-hotel">🏨 飯店日文(30)</button>
+      <button type="button" class="nav-btn" data-tab="tab-jp-restaurant">🍽️ 餐廳日文(30)</button>
+      <button type="button" class="nav-btn" data-tab="tab-jp-shopping">🛍️ 購物日文(30)</button>
+      <button type="button" class="nav-btn" data-tab="tab-jp-sightseeing">⛩️ 景點日文(30)</button>
+      <button type="button" class="nav-btn" data-tab="tab-jp-sos">🆘 急助日文(30)</button>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <!-- TAB 1: DAILY TIMELINE -->
+    <section id="tab-timeline" class="tab-panel active">
+      <div class="day-tabs" id="dayTabsContainer"></div>
+      <div id="timelineContent"></div>
+    </section>
+
+    <!-- TAB 2: CHECKLIST -->
+    <section id="tab-checklist" class="tab-panel">
+      <div class="section-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2 class="section-title" style="margin:0;">📋 行前準備與重要提醒清單</h2>
+          <button type="button" class="btn-outline" id="btnResetChecklist">↺ 重設打勾</button>
+        </div>
+        <p class="section-desc" style="margin-top:6px;">點選項目可打勾並自動儲存進度，出發前逐項確認不遺漏。</p>
+        <div id="checklistContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: JR SEAT RESERVATIONS -->
+    <section id="tab-seats" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">💺 JR 北九州 PASS 5日券 · 指定席劃位單（2027/01 官方時刻表）</h2>
+        <p class="section-desc">JR 北九州 PASS 5日券內含 <strong>6 次免費指定席</strong>。勾選要劃位的區間並選擇班次後，下方會即時生成「JR 九州官方日文指定席申請表」，抵達熊本站綠色窗口直接出示即可！</p>
+
+        <div class="quota-banner" id="seatQuotaBanner"></div>
+
+        <div class="action-row" style="margin-bottom:14px;">
+          <button type="button" class="btn-primary" id="btnZoomJrSheet">🔍 放大官方申請表（出示給站務員）</button>
+          <button type="button" class="btn-outline" id="btnResetSeats">↺ 恢復預設推薦劃位</button>
+        </div>
+
+        <div class="jr-sheet-wrap" id="jrOfficialSheetPreview"></div>
+        <div id="seatCardsContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TRANSPORT BUDGET -->
+    <section id="tab-transport" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">💴 交通費與 IC 卡預算明細</h2>
+        <p class="section-desc">所有文字欄位自動換行不截斷，金額欄位統一保留 8 位數寬度並即時自動加總與換算台幣。</p>
+
+        <div class="config-bar">
+          <label class="config-item">大人人數：<input type="number" id="cfgAdults" class="num-small" min="0" max="20" value="2" /></label>
+          <label class="config-item">國中生人數：<input type="number" id="cfgStudents" class="num-small" min="0" max="20" value="1" /></label>
+          <label class="config-item">匯率 (JPY→TWD)：<input type="number" id="cfgRate" class="num-small" step="0.001" min="0.1" max="1" value="0.215" /></label>
+        </div>
+
+        <div class="summary-grid" id="transportSummary"></div>
+
+        <div class="action-row" style="margin-bottom:12px;">
+          <button type="button" class="btn-primary" id="btnAddTransport">＋ 新增交通項目</button>
+          <button type="button" class="btn-outline" id="btnResetTransport">↺ 恢復預設清單</button>
+        </div>
+
+        <div class="expense-list" id="transportList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FOOD & SHOPPING -->
+    <section id="tab-food" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">🍜 餐費與購物費用記帳表</h2>
+        <p class="section-desc">可依行程天數記錄每餐美食與免稅購物花費，所有地點與備註皆自動換行、金額保留 8 位數寬度。</p>
+
+        <div class="summary-grid" id="foodSummary"></div>
+
+        <div class="action-row" style="margin-bottom:12px;">
+          <button type="button" class="btn-primary" id="btnAddFood">＋ 新增餐費／購物</button>
+          <button type="button" class="btn-outline" id="btnResetFood">↺ 恢復預設清單</button>
+        </div>
+
+        <div class="expense-list" id="foodList"></div>
+      </div>
+    </section>
+
+    <!-- TABS 6-12: JAPANESE PHRASEBOOK (DYNAMICALLY RENDERED) -->
+    <section id="tab-jp-airport" class="tab-panel"></section>
+    <section id="tab-jp-transit" class="tab-panel"></section>
+    <section id="tab-jp-hotel" class="tab-panel"></section>
+    <section id="tab-jp-restaurant" class="tab-panel"></section>
+    <section id="tab-jp-shopping" class="tab-panel"></section>
+    <section id="tab-jp-sightseeing" class="tab-panel"></section>
+    <section id="tab-jp-sos" class="tab-panel"></section>
+  </main>
+
+  <!-- CENTERED UNIVERSAL MODAL -->
+  <div class="modal-overlay" id="universalModal" role="dialog" aria-modal="true">
+    <div class="modal-box" id="universalModalBox">
+      <button type="button" class="modal-close" id="btnCloseModal" aria-label="關閉">✕</button>
+      <div id="universalModalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toastEl"></div>
+
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { initializeAuth, inMemoryPersistence, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { initializeFirestore, memoryLocalCache, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  (function () {
+    "use strict";
+
+    // Guard against Safari/WebKit & sandboxed iframe IndexedDB deletion errors from Firebase internals
+    window.addEventListener("unhandledrejection", function (ev) {
+      var reason = ev && ev.reason;
+      var msg = reason ? String(reason.message || reason) : "";
+      if (/Database deleted by request of the user|IndexedDB|firebase-heartbeat/i.test(msg)) {
+        ev.preventDefault();
+      }
+    });
+
+    // ==================== ★ GITHUB PAGES 免費即時雲端共編設定區 ★ ====================
+    // 已填入您的 Firebase 專案 (kumatrip-42a03) 設定，上傳 GitHub Pages 即可免費即時多人共編：
+    var GITHUB_PAGES_CLOUD_CONFIG = {
+      apiKey: "AIzaSyBBOH7G_aM9Wlp9_VNWynwX_vGzEYcFg-Y",
+      authDomain: "kumatrip-42a03.firebaseapp.com",
+      projectId: "kumatrip-42a03",
+      storageBucket: "kumatrip-42a03.firebasestorage.app",
+      messagingSenderId: "797024067458",
+      appId: "1:797024067458:web:8879116619731c71fe799b",
+      measurementId: "G-74DW1XNH6G"
+    };
+
+    var hasCustomCloudConfig = Boolean(GITHUB_PAGES_CLOUD_CONFIG.apiKey && GITHUB_PAGES_CLOUD_CONFIG.projectId);
+    var firebaseConfig = null;
+    if (hasCustomCloudConfig) {
+      firebaseConfig = GITHUB_PAGES_CLOUD_CONFIG;
+    } else if (typeof __firebase_config !== "undefined" && __firebase_config) {
+      try {
+        firebaseConfig = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+      } catch (e) {
+        firebaseConfig = null;
+      }
+    }
+
+    var APP_ID = hasCustomCloudConfig
+      ? ("gh-" + GITHUB_PAGES_CLOUD_CONFIG.projectId)
+      : (typeof __app_id !== "undefined" && __app_id ? __app_id : "kyushu-trip-2027");
+
+    // ==================== STORAGE KEYS & HELPERS ====================
+    var STORAGE_KEY = "kyushu_2027_guide_v8_full";
+    var PROFILE_KEY = "kyushu_2027_collab_profile_v1";
+
+    function safeGetStorage(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function safeSetStorage(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById("toastEl");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(function () {
+        el.classList.remove("show");
+      }, 2400);
+    }
+
+    function autoGrowAll() {
+      var areas = document.querySelectorAll("textarea.auto-grow");
+      for (var i = 0; i < areas.length; i++) {
+        areas[i].style.height = "auto";
+        areas[i].style.height = Math.max(40, areas[i].scrollHeight) + "px";
+      }
+    }
+
+    function formatYen(n) {
+      var num = Math.round(Number(n) || 0);
+      return "¥" + num.toLocaleString("en-US");
+    }
+
+    function formatTwd(yen, rate) {
+      var twd = Math.round((Number(yen) || 0) * (Number(rate) || 0.215));
+      return "NT$" + twd.toLocaleString("en-US");
+    }
+
+    // ==================== COLLABORATION PROFILE ====================
+    function getUrlParam(name) {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        return params.get(name) || "";
+      } catch (e) { return ""; }
+    }
+
+    function loadProfile() {
+      var def = {
+        nickname: "旅伴" + Math.floor(10 + Math.random() * 89),
+        roomId: "kyushu-2027-family"
+      };
+      try {
+        var raw = safeGetStorage(PROFILE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.nickname) def.nickname = parsed.nickname;
+          if (parsed && parsed.roomId) def.roomId = parsed.roomId;
+        }
+      } catch (e) {}
+      var roomFromUrl = getUrlParam("room");
+      if (roomFromUrl) {
+        def.roomId = roomFromUrl.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || def.roomId;
+      }
+      return def;
+    }
+
+    function saveProfile() {
+      safeSetStorage(PROFILE_KEY, JSON.stringify(collabProfile));
+    }
+
+    var collabProfile = loadProfile();
+    var currentUser = null;
+    var db = null;
+    var auth = null;
+    var unsubRoom = null;
+    var isCloudActive = false;
+    var isApplyingRemote = false;
+    var cloudSaveTimer = null;
+    var lastRemoteMeta = { by: "", at: "", history: [] };
+
+    function setSyncStatus(mode, text) {
+      var dot = document.getElementById("syncDot");
+      var label = document.getElementById("syncStatusText");
+      if (dot) {
+        dot.className = "sync-dot " + (mode || "");
+      }
+      if (label) {
+        label.textContent = text;
+      }
+    }
+
+    function updateSyncMetaBanner() {
+      var el = document.getElementById("syncLastEditText");
+      if (!el) return;
+      var txt = "房間：" + collabProfile.roomId;
+      if (lastRemoteMeta.by && lastRemoteMeta.at) {
+        txt += " · 最後編輯：" + lastRemoteMeta.by + " (" + lastRemoteMeta.at + ")";
+      }
+      el.textContent = txt;
+    }
+
+    // ==================== TRIP DATA (ALL 8 DAYS + DAY 3 PLAN 1 & PLAN 2) ====================
+    var daysData = [
+      {
+        id: "day1",
+        dayLabel: "Day 1",
+        dateShort: "01/21 (四)",
+        dateFull: "Day 1 · 2027/01/21 (四)",
+        useJrPass: false,
+        passLabel: "本日無須啟用 JR PASS（於熊本站綠色窗口先兌換 PASS 與劃位）",
+        title: "抵達阿蘇熊本機場 · 第 4 月台巴士直達熊本站 · 勝烈亭晚餐",
+        hotel: "🏨 ホテルルートイン熊本駅前（熊本站白川口步行約 3 分鐘 · 連住第 1 晚）",
+        items: [
+          {
+            time: "17:45 - 18:20",
+            title: "華航 CI 194 抵達阿蘇熊本機場（入境＆領行李）",
+            desc: "預計 17:45 降落熊本機場。完成入境審查與提領托運行李後，出國際線航廈大廳往巴士乘車處移動（約需 30–40 分鐘）。",
+            tags: [
+              { text: "✈️ 華航 CI 194", cls: "blue" },
+              { text: "🛂 預備 Visit Japan Web QR", cls: "amber" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=阿蘇くまもと空港",
+            sv: { lat: 32.8373, lng: 130.8551 }
+          },
+          {
+            time: "18:25 / 18:50",
+            title: "機場利木津巴士（第 4 月台）➔ JR 熊本站前",
+            desc: "請務必前往【第 4 月台（4番のりば）】排隊搭乘往「熊本駅前／西部車庫」之一般利木津巴士（無需預約，先到先上車）。\n⚠️ 重要提醒：\n1. 無法使用 Suica / ICOCA！請改以「信用卡感應（上下車各刷一次）」或現場售票機／人工買票。\n2. 票價已調整為 ¥1,400／人（2大1國中生共 ¥4,200）。\n3. 切勿搭錯第 3 月台的「空港特快（18:10 / 19:00 / 19:40）」，該線終點只到櫻町巴士總站、不到 JR 熊本站！\n\n🕒 第 4 月台平日晚間直達熊本站前時刻表：\n• 18:25 發 ➔ 19:28 到（⭐ 出關順利首選）\n• 18:50 發 ➔ 19:47 到（⭐ 最穩妥班次）\n• 19:10 發 ➔ 20:08 到（入境排隊較久備選）\n• 19:50 發 ➔ 20:42 到（延誤備案）",
+            tags: [
+              { text: "🚌 第 4 月台（4番のりば）", cls: "blue" },
+              { text: "⚠️ 禁用 Suica · 僅刷信用卡/人工買票", cls: "amber" },
+              { text: "💴 ¥1,400 × 3 = ¥4,200", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=阿蘇くまもと空港+バス乗り場",
+            sv: { lat: 32.8364, lng: 130.8588 }
+          },
+          {
+            time: "19:30 - 20:20",
+            title: "JR 綠色窗口兌換 PASS＆劃位 ＋ ホテルルートイン熊本駅前 Check-in",
+            desc: "抵達 JR 熊本站前下車後，強烈建議【先衝進 JR 熊本站綠色窗口（みどりの窓口，營業至 21:00）】兌換「JR 北九州 PASS 5日券（指定自 1/23 啟用）」並出示本網頁的指定席申請表一次劃完 6 次免費指定席！完成後步行 3 分鐘至飯店辦理入住與放行李。",
+            tags: [
+              { text: "🎫 綠色窗口營業至 21:00", cls: "amber" },
+              { text: "🏨 熊本站步行 3 分鐘", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=ホテルルートイン熊本駅前",
+            sv: { lat: 32.7885, lng: 130.6902 }
+          },
+          {
+            time: "20:25 - 21:45",
+            title: "晚餐：勝烈亭 鹿兒島六白黑豚炸豬排（AMU PLAZA 熊本 7F）",
+            desc: "放完行李步行回 JR 熊本站旁的 AMU PLAZA 7F 享用熊本必吃厚切炸豬排（營業至 22:00，最後點餐 21:15）。高麗菜絲、白飯與赤味噌湯皆可免費續加，大滿足第一晚！",
+            tags: [
+              { text: "🍖 最後點餐 21:15", cls: "amber" },
+              { text: "🛍️ 飯後可順逛肥後よかモン市場", cls: "blue" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=勝烈亭+アミュプラザくまもと",
+            sv: { lat: 32.7902, lng: 130.6897 }
+          }
+        ]
+      },
+      {
+        id: "day2",
+        dayLabel: "Day 2",
+        dateShort: "01/22 (五)",
+        dateFull: "Day 2 · 2027/01/22 (五)",
+        useJrPass: false,
+        passLabel: "本日購買「熊本市電一日券」（大人 ¥500 / 國中生適用大人票，共 ¥1,500）",
+        title: "熊本城 · 水前寺成趣園 · 熊本部長辦公室 · 和牛のたか燒肉",
+        hotel: "🏨 ホテルルートイン熊本駅前（連住第 2 晚）",
+        items: [
+          {
+            time: "08:45 - 12:15",
+            title: "熊本城天守閣（日本三大名城）＋ 櫻之馬場 城彩苑",
+            desc: "於「熊本駅前（A3）」站牌或站內案內所購買「熊本市電一日券」（後門上車、前門下車出示日期面）。搭市電 A 系統（往健軍町）約 11 分鐘至「熊本城・市役所前（10）」下車步行上城。參觀完全修復的天守閣展示與武者返石垣，中午於城彩苑品嚐海膽可樂餅、阿蘇赤牛可樂餅與馬肉料理。",
+            tags: [
+              { text: "🏯 熊本城天守閣", cls: "blue" },
+              { text: "🚋 市電 A 系統至 10 號站", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=熊本城",
+            sv: { lat: 32.8062, lng: 130.7058 }
+          },
+          {
+            time: "14:00 - 15:45",
+            title: "水前寺成趣園（桃山式回遊庭園・富士山造景）",
+            desc: "🚋 市電搭乘方式：\n從城彩苑步行至「花畑町（9）」或「熊本城・市役所前（10）」停留場，認明【往健軍町方向】（A 系統、B 系統皆可搭乘，共線段）上車，搭 8–9 站約 16 分鐘至「水前寺公園（18）」下車，步行 4 分鐘抵達庭園入口。\n\n以阿蘇湧泉池水打造東海道五十三次微縮景觀，可於古今傳授之間品嚐和菓子與抹茶。",
+            tags: [
+              { text: "🚋 市電 A/B 系統（往健軍町）➔ 水前寺公園(18)", cls: "blue" },
+              { text: "🎓 國中生出示學生證 ¥200", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=水前寺成趣園",
+            sv: { lat: 32.7908, lng: 130.7332 }
+          },
+          {
+            time: "16:15 - 17:45",
+            title: "熊本部長辦公室（鶴屋百貨東館）＋ 上下通・新市街商店街逛街",
+            desc: "🚋 市電搭乘方式：\n回到「水前寺公園（18）」對側月台，搭乘【A 系統（往田崎橋）或 B 系統（往上熊本）皆可】，搭 6 站約 12 分鐘至「水道町（12）」下車，步行 1 分鐘即達鶴屋百貨東館 1F 酷MA萌廣場（後門上車、前門下車出示一日券免費）。\n\n拍完照買限定周邊後，沿上通・下通拱廊商店街往南漫步至新市街採買藥妝並前往晚餐。",
+            tags: [
+              { text: "🚋 市電 A/B 系統 ➔ 水道町(12) 步行1分", cls: "blue" },
+              { text: "🐻 酷MA萌廣場", cls: "green" },
+              { text: "🛍️ 上下通免稅購物", cls: "amber" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=くまモンスクエア+鶴屋百貨店",
+            sv: { lat: 32.8018, lng: 130.7104 }
+          },
+          {
+            time: "18:00 - 20:00",
+            title: "【已預約 18:00】晚餐：焼肉 和牛のたか 新市街店",
+            desc: "已預約 18:00 用餐！大啖熊本在地頂級黑毛和牛與阿蘇赤牛燒肉。\n📍 地址：熊本県熊本市中央区新市街5-16 栄通りKビル 2F\n📞 電話：096-223-8815\n餐後可在新市街或下通再補貨免稅藥妝與零食至 21:00。",
+            tags: [
+              { text: "✅ 已預約 18:00", cls: "green" },
+              { text: "🥩 栄通りKビル 2F", cls: "amber" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=焼肉+和牛のたか+新市街店",
+            sv: { lat: 32.7995, lng: 130.7061 }
+          },
+          {
+            time: "21:00 - 21:25",
+            title: "搭乘熊本市電 A 系統返飯店（辛島町 ➔ 熊本駅前）",
+            desc: "1. 從「焼肉 和牛のたか 新市街店」往西步行約 2–3 分鐘至馬路中央的【辛島町（A8）】停留場。\n2. ⚠️ 防搭錯車：請在往熊本站側月台，認明紅色【A 系統・往田崎橋行】上車（切勿搭藍色 B 系統往上熊本行）。\n3. 週五晚間 21:00 後約每 15 分鐘一班，搭 5 站約 12 分鐘於【熊本駅前（A3）】下車，後門上車、前門出示市電一日券免費，步行 3 分鐘回飯店。\n🚕 備案：若提滿戰利品或太冷，於新市街大馬路攔計程車約 8–10 分鐘直達飯店門口（約 ¥1,100–¥1,400）。",
+            tags: [
+              { text: "🚋 認明紅色 A 系統（往田崎橋）", cls: "blue" },
+              { text: "🎫 出示市電一日券免費", cls: "green" },
+              { text: "🚕 計程車備案約 ¥1,200", cls: "amber" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=辛島町電停+熊本",
+            sv: { lat: 32.7997, lng: 130.7042 }
+          }
+        ]
+      },
+      {
+        id: "day3_p1",
+        dayLabel: "Day 3 方案1",
+        dateShort: "01/23 (六) · JR PASS",
+        dateFull: "Day 3（方案 1：久留米水天宮悠閒版）· 2027/01/23 (六)",
+        useJrPass: true,
+        isDay3Variant: true,
+        passLabel: "🎫 JR 北九州 PASS 5日券 · 第 1 天（自由席免扣 6 次劃位額度）",
+        title: "久留米一日遊：高良大社 · 大砲拉麵本店 · 久留米水天宮",
+        hotel: "🏨 ホテルルートイン熊本駅前（連住第 3 晚）",
+        items: [
+          {
+            seatSyncId: "d3_out",
+            time: "08:39 - 09:03",
+            title: "九州新幹線「さくら 744号」熊本 ➔ JR 久留米",
+            desc: "啟用 JR 北九州 PASS 5日券第 1 天！本段僅 24 分鐘，建議直接走自由席車廂（1–3 號車），將寶貴的 6 次免費指定席保留給 Day 4–6 的觀光特急與中長途車次。",
+            tags: [
+              { text: "🚄 九州新幹線（2027/01 官方時刻）", cls: "blue" },
+              { text: "🎟️ 自由席免扣額度", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=JR久留米駅",
+            sv: { lat: 33.3199, lng: 130.5015 }
+          },
+          {
+            time: "09:30 - 11:30",
+            title: "筑後國一之宮・高良大社（俯瞰筑後平原絕景）",
+            desc: "🚌 西鐵巴士搭乘方式：\n出 JR 久留米站「東口（まちなか口）」前往巴士轉運站【1 號乘車處（1番のりば）】，搭乘西鐵巴士【1 番】或【8 番】（務必認明「信愛学院行・經由御井町」，勿搭經由野中町）。車程約 30–33 分鐘於「御井町」下車（¥300／人，可刷 Suica），下車後沿參道石階步行上山約 25–35 分鐘至正殿。\n\n🚕 親子 3 人省力方案：\n因巴士只到山腳，去程可從 JR 久留米站直接搭計程車直達山頂停車場（約 20–25 分鐘、約 ¥3,400–¥4,100），免爬上坡保留體力！",
+            tags: [
+              { text: "🚌 西鐵 1/8 番（1號月台➔御井町）", cls: "blue" },
+              { text: "⛰️ 巴士下車需上坡 25–35 分", cls: "amber" },
+              { text: "🚕 計程車直達山頂約 ¥3,800", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=高良大社",
+            sv: { lat: 33.3016, lng: 130.5656 }
+          },
+          {
+            time: "12:00 - 13:30",
+            title: "午餐：大砲拉麵 本店（久留米豚骨拉麵發源地）",
+            desc: "🚌 從高良大社前往餐廳方式：\n沿參道輕鬆步行下山約 20–25 分鐘回到「御井町」站牌，於對側搭西鐵巴士【1 番／8 番】（往西鉄久留米／JR久留米駅方向），搭約 15 分鐘於「西鉄久留米」站下車（¥290／人，可刷 Suica），再往北步行約 8–10 分鐘抵達本店（久留米市通外町 11-8）。\n\n品嚐傳承超過半世紀的「呼び戻し」老湯頭濃郁豚骨拉麵，必點招牌「昔拉麵」與煎餃！",
+            tags: [
+              { text: "🚌 御井町 ➔ 西鉄久留米 步行8分", cls: "blue" },
+              { text: "🍜 必點招牌昔拉麵", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=大砲ラーメン+本店+久留米",
+            sv: { lat: 33.3183, lng: 130.5204 }
+          },
+          {
+            time: "14:15 - 16:30",
+            title: "全國水天宮總本宮・久留米水天宮 ＋ 筑後川散策",
+            desc: "從大砲拉麵本店搭西鐵巴士或計程車約 10 分鐘前往筑後川畔的「久留米水天宮」，參拜祈求平安與學業順遂，漫步河岸與商店街品嚐久留米在地甜點。",
+            tags: [
+              { text: "⛩️ 全國水天宮總本宮", cls: "blue" },
+              { text: "🌊 筑後川河畔散步", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=久留米水天宮",
+            sv: { lat: 33.3227, lng: 130.4947 }
+          },
+          {
+            seatSyncId: "d3_in",
+            time: "18:19 - 18:39",
+            title: "九州新幹線「さくら 761号」JR 久留米 ➔ 熊本",
+            desc: "搭乘九州新幹線自由席僅 20 分鐘速回 JR 熊本站，晚餐可於熊本站肥後よかモン市場或周邊自由享用。",
+            tags: [
+              { text: "🚄 20 分鐘直達熊本", cls: "blue" },
+              { text: "🎟️ JR PASS 自由席", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=JR熊本駅",
+            sv: { lat: 32.7903, lng: 130.6894 }
+          }
+        ]
+      },
+      {
+        id: "day3_p2",
+        dayLabel: "Day 3 方案2",
+        dateShort: "01/23 (六) · JR PASS",
+        dateFull: "Day 3（方案 2：柳川冬季暖桌船＋鰻魚飯）· 2027/01/23 (六)",
+        useJrPass: true,
+        isDay3Variant: true,
+        passLabel: "🎫 JR 北九州 PASS 5日券 · 第 1 天（西鐵段刷 Suica，返程經大牟田接 JR 免費）",
+        title: "高良大社 · 大砲拉麵 · 柳川冬季限定「暖桌船」＆ 蒸籠鰻魚飯",
+        hotel: "🏨 ホテルルートイン熊本駅前（連住第 3 晚）",
+        items: [
+          {
+            seatSyncId: "d3_out",
+            time: "08:39 - 09:03",
+            title: "九州新幹線「さくら 744号」熊本 ➔ JR 久留米",
+            desc: "啟用 JR 北九州 PASS 5日券第 1 天，搭乘自由席 24 分鐘抵達 JR 久留米站。",
+            tags: [
+              { text: "🚄 九州新幹線自由席", cls: "blue" },
+              { text: "🎟️ 2027/01 官方時刻", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=JR久留米駅",
+            sv: { lat: 33.3199, lng: 130.5015 }
+          },
+          {
+            time: "09:20 - 11:10",
+            title: "筑後國一之宮・高良大社（省時上山攻略）",
+            desc: "因下午要銜接柳川暖桌船，建議去程直接從 JR 久留米站搭計程車上山頂（約 20 分、¥3,400–¥4,100），省下 30 分鐘爬坡與體力；參拜俯瞰筑後平原後，輕鬆步行下山 20 分鐘到「御井町」搭西鐵巴士 1／8 番至「西鉄久留米」站。",
+            tags: [
+              { text: "🚕 去程計程車省 30 分", cls: "amber" },
+              { text: "🚌 回程御井町搭 1/8 番巴士", cls: "blue" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=高良大社",
+            sv: { lat: 33.3016, lng: 130.5656 }
+          },
+          {
+            time: "11:45 - 12:55",
+            title: "午餐：大砲拉麵 本店（提早入座避開排隊）",
+            desc: "由「西鉄久留米」站往北步行 8–10 分鐘抵達本店，建議 12:00 前入座避開週六中午尖峰排隊，大啖經典濃郁豚骨「昔拉麵」與煎餃。",
+            tags: [
+              { text: "🍜 久留米豚骨始祖", cls: "green" },
+              { text: "🚶 餐後走 8 分回西鉄久留米", cls: "blue" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=大砲ラーメン+本店+久留米",
+            sv: { lat: 33.3183, lng: 130.5204 }
+          },
+          {
+            time: "13:05 - 13:40",
+            title: "西鐵天神大牟田線「特急」西鉄久留米 ➔ 西鉄柳川",
+            desc: "從大砲拉麵步行回「西鉄久留米」站，搭乘往大牟田方向之「西鐵特急」（每 30 分鐘一班，無需特急費、直接刷 Suica ¥480／人），僅 17 分鐘直達「西鉄柳川」站！",
+            tags: [
+              { text: "🚆 西鐵特急 17 分直達", cls: "blue" },
+              { text: "💳 可刷 Suica ¥480／人", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=西鉄柳川駅",
+            sv: { lat: 33.1662, lng: 130.4152 }
+          },
+          {
+            time: "14:00 - 15:15",
+            title: "柳川冬季限定「暖桌船（こたつ舟）」水鄉遊船",
+            desc: "出西鉄柳川站步行 5 分鐘至乘船處（如松月／水鄉柳川等），體驗 12 月～2 月底限定的炭火暖桌船（約 60–70 分鐘，大人／國中生約 ¥1,800–¥2,000）。聽船夫唱民謠一路漂流至「沖端／御花」下船！\n⚠️ 冬季提醒：\n• 需脫鞋將腳伸進炭火暖桌，請穿好穿脫的鞋與保暖厚襪，上半身仍需戴帽圍巾防風。\n• 先確認船公司回西鉄柳川站的免費接駁車末班時間（冬季常於 15:00–16:30 結束）。",
+            tags: [
+              { text: "🛶 冬季限定炭火暖桌船", cls: "amber" },
+              { text: "🧦 穿好穿脫鞋＆厚襪", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=柳川川下り+松月乗船場",
+            sv: { lat: 33.1642, lng: 130.4126 }
+          },
+          {
+            time: "15:15 - 16:50",
+            title: "沖端・御花水鄉老街散策 ＋ 早晚餐「柳川蒸籠鰻魚飯」",
+            desc: "下船處就是最熱鬧的水鄉老街，可參觀「柳川藩主立花邸 御花」，並提早至百年老店「元祖本吉屋 沖端店」或「若松屋」品嚐招牌炭烤蒸籠鰻魚飯（うなぎのせいろ蒸し）當早晚餐！",
+            tags: [
+              { text: "🍱 必吃蒸籠鰻魚飯", cls: "amber" },
+              { text: "🏯 柳川藩主立花邸 御花", cls: "blue" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=柳川藩主立花邸+御花",
+            sv: { lat: 33.1578, lng: 130.3982 }
+          },
+          {
+            time: "17:00 - 18:35",
+            title: "不走回頭路返回 JR 熊本站（經大牟田轉 JR ／ 或經筑後船小屋搭新幹線）",
+            desc: "⭐ 方案 A（最推薦・順路省錢）：\n沖端搭免費接駁車或計程車（約 8 分、¥1,200）回「西鉄柳川站」➔ 搭西鐵特急往南（14 分、¥420／人，可刷 Suica）至終點「大牟田站」➔ 過天橋步行 2 分鐘轉乘「JR 鹿兒島本線」（約 50 分，JR PASS 免費）直達 JR 熊本站。\n\n🚄 方案 B（最省力快速）：\n沖端直接搭計程車（約 20 分、約 ¥3,500–¥4,000）至「JR 筑後船小屋站」➔ 搭九州新幹線 つばめ 自由席（約 22 分，JR PASS 免費）返抵 JR 熊本站。",
+            tags: [
+              { text: "⭐ 經大牟田轉 JR 不走回頭路", cls: "green" },
+              { text: "🚄 或經筑後船小屋搭新幹線", cls: "blue" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=大牟田駅",
+            sv: { lat: 33.0297, lng: 130.4437 }
+          }
+        ]
+      },
+      {
+        id: "day4",
+        dayLabel: "Day 4",
+        dateShort: "01/24 (日) · JR PASS",
+        dateFull: "Day 4 · 2027/01/24 (日)",
+        useJrPass: true,
+        passLabel: "🎫 JR 北九州 PASS 5日券 · 第 2 天（使用免費劃位 #1 觀光特急 A 列車）",
+        title: "觀光特急「坐A列車去吧」· 三角港渡輪 · 天草出海賞野生海豚",
+        hotel: "🏨 ホテルルートイン熊本駅前（連住第 4 晚）",
+        items: [
+          {
+            seatSyncId: "d4_atrain",
+            time: "10:35 - 11:15",
+            title: "觀光特急「A列車で行こう 1号」熊本 ➔ 三角",
+            desc: "週日為觀光特急「A列車で行こう」固定行駛日，安排在 Day 4 最為合理！使用第 1 次免費指定席搭乘黑金南蠻風情觀光列車（推薦劃右側 A/B 靠海座位，沿途欣賞有明海與雲仙普賢岳）。車上吧檯可買限定高球酒（大人）與無酒精柑橘氣泡飲（國中生）並蓋乘車紀念章！",
+            tags: [
+              { text: "🚂 觀光特急 A 列車", cls: "green" },
+              { text: "💺 免費指定席 #1", cls: "blue" },
+              { text: "🌊 週日固定行駛 · 推薦右側靠海座", cls: "amber" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=三角駅+熊本",
+            sv: { lat: 32.6074, lng: 130.4694 }
+          },
+          {
+            time: "11:25 - 12:00",
+            title: "三角港 ➔ 天草松島港（天草寶島線渡輪）",
+            desc: "出三角站步行 2 分鐘即達三角港碼頭，無縫銜接「天草寶島線」高速渡輪前往松島（前島）港，約 20 分鐘航程飽覽天草五橋海景。",
+            tags: [
+              { text: "⛴️ 三角港步行 2 分", cls: "blue" },
+              { text: "🌬️ 甲板風大注意保暖", cls: "amber" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=三角港フェリーターミナル",
+            sv: { lat: 32.6062, lng: 130.4706 }
+          },
+          {
+            time: "12:15 - 15:00",
+            title: "天草松島海鮮丼午餐 ＋ 出海賞野生海豚體驗（Seacruise）",
+            desc: "抵達松島港後於「mio camino 天草」或周邊餐廳享用新鮮天草海鮮丼，接著搭乘賞豚船出海近距離觀賞野生瓶鼻海豚（全年發現率高達 98%，船程約 2 小時）。週日熱門船班務必事先上網預約！",
+            tags: [
+              { text: "🐬 野生海豚發現率 98%", cls: "green" },
+              { text: "🧥 務必穿防風外套＋毛帽", cls: "amber" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=シークルーズ+天草",
+            sv: { lat: 32.5179, lng: 130.4227 }
+          },
+          {
+            time: "15:30 - 17:30",
+            title: "松島港渡輪 ➔ 三角港 ➔ JR 三角線返回熊本站",
+            desc: "搭渡輪返抵三角港後，於三角站搭乘 JR 三角線普通車（免劃位、持 PASS 直接搭乘）返回 JR 熊本站，晚間於熊本站周邊輕鬆覓食休息。",
+            tags: [
+              { text: "🚆 JR 三角線直達熊本", cls: "blue" },
+              { text: "🎟️ 持 PASS 免費搭乘", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=JR熊本駅",
+            sv: { lat: 32.7903, lng: 130.6894 }
+          }
+        ]
+      },
+      {
+        id: "day5",
+        dayLabel: "Day 5",
+        dateShort: "01/25 (一) · JR PASS",
+        dateFull: "Day 5 · 2027/01/25 (一)",
+        useJrPass: true,
+        passLabel: "🎫 JR 北九州 PASS 5日券 · 第 3 天（使用免費劃位 #2、#3、#4）",
+        title: "佐賀武雄溫泉 · 絕美武雄市圖書館 · 三千年武雄神社大楠",
+        hotel: "🏨 ホテルルートイン熊本駅前（連住第 5 晚）",
+        items: [
+          {
+            seatSyncId: "d5_out_1",
+            time: "08:39 - 09:07",
+            title: "九州新幹線「さくら 744号」熊本 ➔ 新鳥栖",
+            desc: "使用第 2 次免費指定席前往新鳥栖站（28 分鐘），抵達後依指標通過新幹線轉乘在來線閘門，留有充裕 13 分鐘從容轉車。",
+            tags: [
+              { text: "🚄 2027/01 官方時刻", cls: "blue" },
+              { text: "💺 免費指定席 #2", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=新鳥栖駅",
+            sv: { lat: 33.3702, lng: 130.4911 }
+          },
+          {
+            seatSyncId: "d5_out_2",
+            time: "09:20 - 09:58",
+            title: "特急「リレーかもめ 13号」新鳥栖 ➔ 武雄温泉",
+            desc: "使用第 3 次免費指定席搭乘黑色帥氣特急「接力海鷗號」，38 分鐘直達佐賀武雄溫泉站。",
+            tags: [
+              { text: "🚆 特急接力海鷗號", cls: "blue" },
+              { text: "💺 免費指定席 #3", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=武雄温泉駅",
+            sv: { lat: 33.1965, lng: 130.0232 }
+          },
+          {
+            time: "10:15 - 13:30",
+            title: "武雄溫泉朱紅樓門（國家重要文化財）＆ 泡湯 ＋ 佐賀牛午餐",
+            desc: "步行至辰野金吾設計的朱紅色樓門拍照，體驗擁有 1,300 年歷史的透明美肌溫泉（元湯／蓬萊湯或家族貸切湯屋），中午品嚐招牌佐賀牛鐵板燒或武雄站冠軍佐賀牛便當（カイロ堂）。",
+            tags: [
+              { text: "♨️ 1300 年歷史美人湯", cls: "amber" },
+              { text: "🥩 必吃佐賀牛便當", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=武雄温泉楼門",
+            sv: { lat: 33.1972, lng: 130.0152 }
+          },
+          {
+            time: "14:00 - 17:15",
+            title: "武雄市圖書館（蔦屋書店＆星巴克）＋ 武雄神社・三千年神木大楠",
+            desc: "參觀日本最美公立圖書館之一，在書牆與咖啡香中小憩；接著步行 5 分鐘至純白優雅的武雄神社，走入竹林參道朝聖樹齡 3,000 年的巨大神木「武雄之大楠」。",
+            tags: [
+              { text: "📚 日本最美蔦屋圖書館", cls: "blue" },
+              { text: "🌳 3000 年巨樹能量景點", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=武雄市図書館",
+            sv: { lat: 33.1885, lng: 130.0218 }
+          },
+          {
+            seatSyncId: "d5_in_1",
+            time: "17:47 - 19:22",
+            title: "特急「みどり（リレーかもめ）48号」武雄温泉 ➔ 新鳥栖 轉 新幹線「つばめ 335号」返熊本",
+            desc: "使用第 4 次免費指定席搭乘 17:47 特急前往新鳥栖（18:22 到），再轉乘 18:49 九州新幹線「つばめ 335号」自由席（19:22 抵熊本），全程順暢好接駁。",
+            tags: [
+              { text: "💺 免費指定席 #4（特急段）", cls: "blue" },
+              { text: "🚄 新鳥栖轉つばめ 335号自由席", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=JR熊本駅",
+            sv: { lat: 32.7903, lng: 130.6894 }
+          }
+        ]
+      },
+      {
+        id: "day6",
+        dayLabel: "Day 6",
+        dateShort: "01/26 (二) · JR PASS",
+        dateFull: "Day 6 · 2027/01/26 (二)",
+        useJrPass: true,
+        passLabel: "🎫 JR 北九州 PASS 5日券 · 第 4 天（使用免費劃位 #5、#6 博多來回）",
+        title: "福岡博多平日購物美食一日遊 · 櫛田神社 · 運河城 · 天神地下街",
+        hotel: "🏨 ホテルルートイン熊本駅前（連住第 6 晚）",
+        items: [
+          {
+            seatSyncId: "d6_out",
+            time: "08:39 - 09:21",
+            title: "九州新幹線「さくら 744号」熊本 ➔ 博多",
+            desc: "週二平日造訪福岡最能避開週末百貨與餐廳排隊人潮！使用第 5 次免費指定席僅 42 分鐘直達 JR 博多站。",
+            tags: [
+              { text: "🚄 42 分鐘直達博多", cls: "blue" },
+              { text: "💺 免費指定席 #5", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=JR博多駅",
+            sv: { lat: 33.5897, lng: 130.4207 }
+          },
+          {
+            time: "09:45 - 13:30",
+            title: "櫛田神社（博多總鎮守）＋ 博多運河城（鋼彈基地＆水舞秀）",
+            desc: "搭福岡地下鐵七隈線至「櫛田神社前」站，參觀全年展示的巨型「飾り山笠」花車；步行 5 分鐘進博多運河城逛鋼彈基地（THE GUNDAM BASE FUKUOKA）、扭蛋與免稅店，午餐品嚐博多豚骨拉麵或明太子料理。",
+            tags: [
+              { text: "⛩️ 巨型山笠花車", cls: "blue" },
+              { text: "🤖 鋼彈基地＆運河城水舞", cls: "amber" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=キャナルシティ博多",
+            sv: { lat: 33.5898, lng: 130.4108 }
+          },
+          {
+            time: "14:00 - 17:30",
+            title: "天神地下街・PARCO・大丸百貨 潮流與藥妝採買",
+            desc: "搭地下鐵至「天神」站，在歐風石板路的天神地下街與 PARCO 輕鬆採買服飾、動漫周邊與伴手禮（室內暖氣不怕冬天吹風）。",
+            tags: [
+              { text: "🚇 福岡市營地下鐵（刷 Suica）", cls: "blue" },
+              { text: "🛍️ 天神地下街免稅採買", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=天神地下街",
+            sv: { lat: 33.5905, lng: 130.3991 }
+          },
+          {
+            time: "18:00 - 19:45",
+            title: "博多站晚餐（牛腸鍋／水炊雞／博多拉麵）＋ AMU PLAZA 伴手禮",
+            desc: "返回 JR 博多站「くうてん 9–10F」或「博多麵街道」享用牛腸鍋（おおやま）或拉麵，順道在銘品藏買齊博多通饅頭、明太子仙貝。",
+            tags: [
+              { text: "🍲 博多牛腸鍋＆拉麵", cls: "amber" },
+              { text: "🎁 博多銘品藏伴手禮", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=JR博多シティ+くうてん",
+            sv: { lat: 33.5902, lng: 130.4207 }
+          },
+          {
+            seatSyncId: "d6_in",
+            time: "20:01 - 20:42",
+            title: "九州新幹線「さくら 765号」博多 ➔ 熊本",
+            desc: "使用第 6 次免費指定席滿載戰利品舒適返回 JR 熊本站（41 分鐘直達）。",
+            tags: [
+              { text: "💺 免費指定席 #6（圓滿用完）", cls: "green" },
+              { text: "🚄 2027/01 官方時刻", cls: "blue" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=JR熊本駅",
+            sv: { lat: 32.7903, lng: 130.6894 }
+          }
+        ]
+      },
+      {
+        id: "day7",
+        dayLabel: "Day 7",
+        dateShort: "01/27 (三)",
+        dateFull: "Day 7 · 2027/01/27 (三)",
+        useJrPass: false,
+        passLabel: "🚐 本日為 Klook 專車一日遊（雖在 PASS 第 5 天效期內，但全程專車未搭 JR）",
+        title: "Klook 專車一日遊：阿蘇中岳火山口 · 草千里 · 上色見熊野座神社 · 黑川溫泉",
+        hotel: "🏨 ホテルルートイン熊本駅前（連住第 7 晚 · 最後一晚整理行李）",
+        items: [
+          {
+            time: "08:00 - 08:30",
+            title: "JR 熊本站集合搭乘 Klook 專車出發",
+            desc: "提前 15 分鐘抵達集合點報到。阿蘇山區 1 月下旬氣溫常接近 0°C 甚至降雪，請穿足發熱衣、羽絨外套、手套、防滑鞋並備好暖暖包。",
+            tags: [
+              { text: "🚐 Klook 專車免轉車", cls: "blue" },
+              { text: "❄️ 阿蘇冬季嚴寒保暖", cls: "amber" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=JR熊本駅+白川口",
+            sv: { lat: 32.7901, lng: 130.6897 }
+          },
+          {
+            time: "10:00 - 12:30",
+            title: "阿蘇中岳火山口（視當日管制）＆ 草千里之濱",
+            desc: "壯闊的阿蘇破火山口奇景！在草千里草原欣賞冬季銀白或金黃景致，品嚐香濃阿蘇澤西鮮奶與赤牛丼午餐。",
+            tags: [
+              { text: "🌋 阿蘇中岳火山口", cls: "amber" },
+              { text: "🥛 必喝阿蘇澤西牛奶", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=草千里ヶ浜",
+            sv: { lat: 32.8834, lng: 131.0532 }
+          },
+          {
+            time: "13:30 - 16:30",
+            title: "上色見熊野座神社（螢火之森秘境）＋ 黑川溫泉老街散策",
+            desc: "走訪近百座石燈籠矗立的夢幻森林神社，接著前往日本秘湯百選「黑川溫泉」漫步溫泉街、吃溫泉蛋與白玉甜點，享受暖呼呼的足湯或入湯手形。",
+            tags: [
+              { text: "⛩️ 螢火之森取景秘境", cls: "green" },
+              { text: "♨️ 黑川溫泉老街", cls: "amber" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=黒川温泉",
+            sv: { lat: 33.0778, lng: 131.1404 }
+          },
+          {
+            time: "18:30 - 21:00",
+            title: "返抵 JR 熊本站 · 最後晚餐＆整理托運行李",
+            desc: "專車送返熊本站後，享用熊本最後一晚大餐（可選馬肉料理、熊本拉麵或超市採買水果），回飯店打包戰利品並秤重確認行李額度。",
+            tags: [
+              { text: "🧳 檢查免稅封袋＆秤重", cls: "blue" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=ホテルルートイン熊本駅前",
+            sv: { lat: 32.7885, lng: 130.6902 }
+          }
+        ]
+      },
+      {
+        id: "day8",
+        dayLabel: "Day 8",
+        dateShort: "01/28 (四)",
+        dateFull: "Day 8 · 2027/01/28 (四)",
+        useJrPass: false,
+        passLabel: "本日無須 JR PASS（搭機場利木津巴士前往阿蘇熊本機場）",
+        title: "飯店退房 · 熊本站最後採買 · 搭機返抵溫暖的家",
+        hotel: "✈️ 華航 CI 195 阿蘇熊本機場 ➔ 台北桃園",
+        items: [
+          {
+            time: "09:30 - 14:30",
+            title: "飯店退房寄放行李 ＋ 熊本站 AMU PLAZA ＆ 肥後よかモン市場最後補貨",
+            desc: "悠閒享用飯店早餐後退房並將大件行李寄放於櫃檯，到 AMU PLAZA 熊本與肥後よかモン市場買齊最後伴手禮（陣太鼓、武者返、熊部長周邊）與享用悠閒午餐。",
+            tags: [
+              { text: "🧳 飯店櫃檯免費寄放行李", cls: "green" },
+              { text: "🎁 熊本站最後補貨", cls: "blue" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=肥後よかモン市場",
+            sv: { lat: 32.7902, lng: 130.6894 }
+          },
+          {
+            time: "15:00 - 16:05",
+            title: "JR 熊本站前 ➔ 阿蘇熊本機場（利木津巴士）",
+            desc: "回飯店領行李後前往 JR 熊本站前（白川口）機場巴士乘車處搭車，車程約 55–60 分鐘直達阿蘇熊本機場。\n⚠️ 付款提醒：無法使用 Suica / ICOCA，請以「信用卡感應」或現場售票機購票（最新單程票價 ¥1,400／人，3 人共 ¥4,200）。",
+            tags: [
+              { text: "⚠️ 禁用 Suica · 僅刷信用卡/買票", cls: "amber" },
+              { text: "💴 ¥1,400 × 3 = ¥4,200", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=熊本駅前バス停+空港リムジン",
+            sv: { lat: 32.7905, lng: 130.6898 }
+          },
+          {
+            time: "16:15 - 18:45",
+            title: "阿蘇熊本機場報到、出境＆免稅店最後衝刺 ➔ 搭機返台",
+            desc: "辦理托運報到、通過安檢後，在 2023 年全新落成的阿蘇熊本機場航廈逛免稅店與美食街，帶著滿滿北九州鐵道回憶平安飛回台灣！",
+            tags: [
+              { text: "✈️ 華航 CI 195 返台", cls: "blue" },
+              { text: "🛍️ 機場免稅店最後採買", cls: "green" }
+            ],
+            map: "https://www.google.com/maps/search/?api=1&query=阿蘇くまもと空港",
+            sv: { lat: 32.8373, lng: 130.8551 }
+          }
+        ]
+      }
+    ];
+
+    // ==================== CHECKLIST DATA ====================
+    var checklistGroups = [
+      {
+        title: "🛂 證件、票券與金融準備",
+        items: [
+          { id: "chk_passports", text: "全家人護照（確認效期滿 6 個月以上）", sub: "建議拍照存雲端備份" },
+          { id: "chk_vjw", text: "Visit Japan Web 線上填妥入境審查與海關申報 QR Code", sub: "建議截圖存於手機相簿，離線也能出示" },
+          { id: "chk_student_id", text: "國中生攜帶「台灣學生證」或「護照」", sub: "水前寺成趣園等景點可享中學生門票優惠" },
+          { id: "chk_jrpass", text: "JR 北九州 PASS 5日券兌換憑證（指定 1/23 啟用）", sub: "Day 1 抵達熊本站綠色窗口（至 21:00）一次換票＋劃 6 次指定席" },
+          { id: "chk_cards", text: "海外高回饋信用卡（支援感應支付）＋ 日幣現金 ＋ 手機 Suica / ICOCA", sub: "⚠️ 熊本機場利木津巴士無法刷 Suica，務必備妥感應信用卡或現金" }
+        ]
+      },
+      {
+        title: "📅 行程事前預約確認",
+        items: [
+          { id: "chk_wagyu", text: "【已完成】Day 2 18:00「焼肉 和牛のたか 新市街店」預約憑證", sub: "地址：新市街5-16 栄通りKビル 2F / 電話：096-223-8815" },
+          { id: "chk_dolphin", text: "Day 4（週日）天草 Seacruise 賞野生海豚船班預約", sub: "週日為熱門時段，建議出發前 2–4 週上官網完成預約" },
+          { id: "chk_klook", text: "Day 7 Klook 阿蘇火山＆黑川溫泉一日遊憑證確認", sub: "確認熊本站集合時間、地點與領隊聯絡方式" },
+          { id: "chk_esim", text: "日本 eSIM / 漫遊網路開通設定", sub: "出發前一天於台灣先掃描安裝好 eSIM" }
+        ]
+      },
+      {
+        title: "🧥 1 月下旬九州防寒與親子必備",
+        items: [
+          { id: "chk_winter", text: "防風保暖外套、發熱衣、毛帽、圍巾、手套、暖暖包", sub: "Day 4 天草賞豚海風強、Day 7 阿蘇火山接近 0°C，務必穿夠" },
+          { id: "chk_shoes", text: "好走防滑鞋 ＋ 保暖厚襪", sub: "Day 3 若選方案 2 柳川暖桌船需脫鞋入暖桌，建議穿好穿脫的鞋" },
+          { id: "chk_meds", text: "常備藥品（暈船藥、感冒藥、腸胃藥）＆ 行動電源", sub: "Day 4 出海賞豚建議提前 30 分鐘吃暈船藥" }
+        ]
+      }
+    ];
+
+    // ==================== JR SEAT RESERVATION DATA (2027/01 OFFICIAL TIMETABLE) ====================
+    var defaultSeatData = [
+      {
+        id: "d3_out",
+        day: "Day 3 (1/23 六)",
+        dateJp: "1月23日",
+        route: "熊本 ➔ 久留米（九州新幹線）",
+        fromJp: "熊本",
+        toJp: "久留米",
+        selected: false,
+        tip: "車程僅 24 分鐘，建議搭自由席省下免費額度（若想確保座位再勾選）。",
+        selectedIdx: 2,
+        options: [
+          { label: "さくら 742号 (07:42発 → 08:03着 · 始發)", trainJp: "さくら742号", dep: "07:42", arr: "08:03" },
+          { label: "つばめ 308号 (08:06発 → 08:43着 · 各停)", trainJp: "つばめ308号", dep: "08:06", arr: "08:43" },
+          { label: "⭐ さくら 744号 (08:39発 → 09:03着 · 推薦預設)", trainJp: "さくら744号", dep: "08:39", arr: "09:03" },
+          { label: "みずほ 604号 (09:16発 → 09:36着 · PASS可搭)", trainJp: "みずほ604号", dep: "09:16", arr: "09:36" },
+          { label: "さくら 746号 (09:39発 → 10:03着)", trainJp: "さくら746号", dep: "09:39", arr: "10:03" }
+        ]
+      },
+      {
+        id: "d3_in",
+        day: "Day 3 (1/23 六)",
+        dateJp: "1月23日",
+        route: "久留米 ➔ 熊本（九州新幹線）",
+        fromJp: "久留米",
+        toJp: "熊本",
+        selected: false,
+        tip: "僅 20 分鐘建議搭自由席；若選方案 2 柳川遊船將改由大牟田或筑後船小屋返程。",
+        selectedIdx: 2,
+        options: [
+          { label: "さくら 759号 (17:19発 → 17:39着)", trainJp: "さくら759号", dep: "17:19", arr: "17:39" },
+          { label: "さくら 411号 (17:54発 → 18:14着)", trainJp: "さくら411号", dep: "17:54", arr: "18:14" },
+          { label: "⭐ さくら 761号 (18:19発 → 18:39着 · 推薦預設)", trainJp: "さくら761号", dep: "18:19", arr: "18:39" },
+          { label: "さくら 763号 (19:19発 → 19:42着)", trainJp: "さくら763号", dep: "19:19", arr: "19:42" },
+          { label: "つばめ 337号 (19:54発 → 20:25着 · 各停)", trainJp: "つばめ337号", dep: "19:54", arr: "20:25" }
+        ]
+      },
+      {
+        id: "d4_atrain",
+        day: "Day 4 (1/24 日)",
+        dateJp: "1月24日",
+        route: "熊本 ➔ 三角（全車指定席・觀光特急 A列車）",
+        fromJp: "熊本",
+        toJp: "三角",
+        selected: true,
+        tip: "★ 必劃 #1！全車指定席無自由席，強烈建議請站務員劃「右側靠海 A/B 座（海側）」。",
+        selectedIdx: 0,
+        options: [
+          { label: "⭐ A列車で行こう 1号 (10:35発 → 11:15着 · 接賞豚船最佳)", trainJp: "A列車で行こう1号", dep: "10:35", arr: "11:15" },
+          { label: "A列車で行こう 3号 (13:05発 → 13:43着 · 午後班次)", trainJp: "A列車で行こう3号", dep: "13:05", arr: "13:43" },
+          { label: "A列車で行こう 5号 (15:30発 → 16:08着 · 夕陽班次)", trainJp: "A列車で行こう5号", dep: "15:30", arr: "16:08" }
+        ]
+      },
+      {
+        id: "d5_out_1",
+        day: "Day 5 (1/25 一)",
+        dateJp: "1月25日",
+        route: "熊本 ➔ 新鳥栖（九州新幹線・往武雄溫泉）",
+        fromJp: "熊本",
+        toJp: "新鳥栖",
+        selected: true,
+        tip: "★ 推薦劃位 #2！抵達新鳥栖後留有 13 分鐘從容轉乘リレーかもめ 13号。",
+        selectedIdx: 1,
+        options: [
+          { label: "さくら 742号 (07:42発 → 08:08着 · 接リレーかもめ9号)", trainJp: "さくら742号", dep: "07:42", arr: "08:08" },
+          { label: "⭐ さくら 744号 (08:39発 → 09:07着 · 推薦預設)", trainJp: "さくら744号", dep: "08:39", arr: "09:07" },
+          { label: "さくら 746号 (09:39発 → 10:07着 · 接リレーかもめ17号)", trainJp: "さくら746号", dep: "09:39", arr: "10:07" },
+          { label: "さくら 748号 (10:04発 → 10:31着)", trainJp: "さくら748号", dep: "10:04", arr: "10:31" }
+        ]
+      },
+      {
+        id: "d5_out_2",
+        day: "Day 5 (1/25 一)",
+        dateJp: "1月25日",
+        route: "新鳥栖 ➔ 武雄温泉（特急 リレーかもめ）",
+        fromJp: "新鳥栖",
+        toJp: "武雄温泉",
+        selected: true,
+        tip: "★ 推薦劃位 #3！在來線特急座位寬敞舒適，38 分鐘直達武雄溫泉。",
+        selectedIdx: 1,
+        options: [
+          { label: "リレーかもめ 9号 (08:20発 → 08:58着)", trainJp: "リレーかもめ9号", dep: "08:20", arr: "08:58" },
+          { label: "⭐ リレーかもめ 13号 (09:20発 → 09:58着 · 推薦預設)", trainJp: "リレーかもめ13号", dep: "09:20", arr: "09:58" },
+          { label: "リレーかもめ 17号 (10:20発 → 10:58着)", trainJp: "リレーかもめ17号", dep: "10:20", arr: "10:58" },
+          { label: "みどり 21号 (11:20発 → 11:58着)", trainJp: "みどり21号", dep: "11:20", arr: "11:58" }
+        ]
+      },
+      {
+        id: "d5_in_1",
+        day: "Day 5 (1/25 一)",
+        dateJp: "1月25日",
+        route: "武雄温泉 ➔ 新鳥栖（特急 みどり／リレーかもめ）",
+        fromJp: "武雄温泉",
+        toJp: "新鳥栖",
+        selected: true,
+        tip: "★ 推薦劃位 #4！抵新鳥栖後直接轉 18:49 新幹線「つばめ 335号」自由席回熊本。",
+        selectedIdx: 1,
+        options: [
+          { label: "リレーかもめ 44号 (16:47発 → 17:22着 · 轉17:49さくら)", trainJp: "リレーかもめ44号", dep: "16:47", arr: "17:22" },
+          { label: "⭐ みどり(リレーかもめ) 48号 (17:47発 → 18:22着 · 推薦預設)", trainJp: "みどり48号", dep: "17:47", arr: "18:22" },
+          { label: "リレーかもめ 52号 (18:47発 → 19:22着 · 轉19:49つばめ)", trainJp: "リレーかもめ52号", dep: "18:47", arr: "19:22" },
+          { label: "リレーかもめ 56号 (19:47発 → 20:22着)", trainJp: "リレーかもめ56号", dep: "19:47", arr: "20:22" }
+        ]
+      },
+      {
+        id: "d6_out",
+        day: "Day 6 (1/26 二)",
+        dateJp: "1月26日",
+        route: "熊本 ➔ 博多（九州新幹線・福岡一日遊去程）",
+        fromJp: "熊本",
+        toJp: "博多",
+        selected: true,
+        tip: "★ 推薦劃位 #5！週二平日上午人潮較少，N700 系 2+2 座位超舒適。",
+        selectedIdx: 2,
+        options: [
+          { label: "さくら 742号 (07:42発 → 08:21着 · 始發)", trainJp: "さくら742号", dep: "07:42", arr: "08:21" },
+          { label: "みずほ 602号 (08:19発 → 08:52着 · 最快33分/PASS可搭)", trainJp: "みずほ602号", dep: "08:19", arr: "08:52" },
+          { label: "⭐ さくら 744号 (08:39発 → 09:21着 · 推薦預設)", trainJp: "さくら744号", dep: "08:39", arr: "09:21" },
+          { label: "みずほ 604号 (09:16発 → 09:53着 · PASS可搭)", trainJp: "みずほ604号", dep: "09:16", arr: "09:53" },
+          { label: "さくら 746号 (09:39発 → 10:21着)", trainJp: "さくら746号", dep: "09:39", arr: "10:21" }
+        ]
+      },
+      {
+        id: "d6_in",
+        day: "Day 6 (1/26 二)",
+        dateJp: "1月26日",
+        route: "博多 ➔ 熊本（九州新幹線・福岡一日遊回程）",
+        fromJp: "博多",
+        toJp: "熊本",
+        selected: true,
+        tip: "★ 推薦劃位 #6！提滿購物戰利品搭指定席最安心（剛好用完 6 次免費額度）。",
+        selectedIdx: 2,
+        options: [
+          { label: "さくら 763号 (19:01発 → 19:42着)", trainJp: "さくら763号", dep: "19:01", arr: "19:42" },
+          { label: "みずほ 611号 (19:21発 → 20:00着 · PASS可搭)", trainJp: "みずほ611号", dep: "19:21", arr: "20:00" },
+          { label: "⭐ さくら 765号 (20:01発 → 20:42着 · 推薦預設)", trainJp: "さくら765号", dep: "20:01", arr: "20:42" },
+          { label: "さくら 767号 (20:26発 → 21:03着)", trainJp: "さくら767号", dep: "20:26", arr: "21:03" },
+          { label: "さくら 769号 (21:01発 → 21:42着)", trainJp: "さくら769号", dep: "21:01", arr: "21:42" }
+        ]
+      }
+    ];
+
+    // ==================== DEFAULT TRANSPORT & FOOD DATA ====================
+    var PAYMENT_OPTIONS = ["信用卡 (VISA/Master/JCB)", "Suica / ICOCA", "日幣現金", "行前已預付 (Klook/官網)"];
+    var DAY_OPTIONS = ["行前預付", "Day 1 (1/21)", "Day 2 (1/22)", "Day 3 (1/23)", "Day 4 (1/24)", "Day 5 (1/25)", "Day 6 (1/26)", "Day 7 (1/27)", "Day 8 (1/28)"];
+
+    var defaultTransportRows = [
+      { day: "行前預付", name: "JR 北九州 PASS 5日券（1/23–1/27 連續使用）", pay: "行前已預付 (Klook/官網)", unit: 15000, qty: 3, note: "2大1國中生均適用成人票價（內含 6 次免費指定席）" },
+      { day: "行前預付", name: "Klook 阿蘇火山・草千里・黑川溫泉專車一日遊", pay: "行前已預付 (Klook/官網)", unit: 9500, qty: 3, note: "Day 7 全程專車接送" },
+      { day: "Day 1 (1/21)", name: "機場利木津巴士（熊本機場 第4月台 ➔ JR熊本站前）", pay: "信用卡 (VISA/Master/JCB)", unit: 1400, qty: 3, note: "⚠️ 無法使用 Suica！僅接受信用卡感應或人工買票" },
+      { day: "Day 2 (1/22)", name: "熊本市電一日券（熊本城・水前寺・部長辦公室・返飯店）", pay: "日幣現金", unit: 500, qty: 3, note: "下車向司機出示日期面即可無限次搭乘" },
+      { day: "Day 3 (1/23)", name: "久留米西鐵巴士（或計程車分攤／柳川西鐵特急）", pay: "Suica / ICOCA", unit: 1200, qty: 3, note: "方案1：西鐵1/8番來回約¥600；方案2：西鐵特急來回約¥900" },
+      { day: "Day 4 (1/24)", name: "天草寶島線渡輪（三角港 ⇄ 松島港來回）", pay: "日幣現金", unit: 1800, qty: 3, note: "銜接觀光特急 A 列車" },
+      { day: "Day 4 (1/24)", name: "天草 Seacruise 出海賞野生海豚船票", pay: "信用卡 (VISA/Master/JCB)", unit: 5500, qty: 3, note: "週日建議行前上網預約" },
+      { day: "Day 6 (1/26)", name: "福岡市營地下鐵（博多 ⇄ 櫛田神社前 ⇄ 天神）", pay: "Suica / ICOCA", unit: 630, qty: 3, note: "每趟 ¥210 × 3 趟，直接刷 Suica" },
+      { day: "Day 8 (1/28)", name: "機場利木津巴士（JR熊本站前 ➔ 阿蘇熊本機場）", pay: "信用卡 (VISA/Master/JCB)", unit: 1400, qty: 3, note: "⚠️ 無法使用 Suica！信用卡感應或售票機買票" }
+    ];
+
+    var defaultFoodRows = [
+      { day: "Day 1 (1/21)", place: "勝烈亭 鹿兒島六白黑豚炸豬排（AMU PLAZA 7F）", cat: "餐費", pay: "信用卡 (VISA/Master/JCB)", amount: 7500, note: "2大1國中生厚切炸豬排套餐" },
+      { day: "Day 2 (1/22)", place: "櫻之馬場 城彩苑（海膽可樂餅・小吃午餐）", cat: "餐費", pay: "日幣現金", amount: 4500, note: "熊本城下輕鬆吃小吃" },
+      { day: "Day 2 (1/22)", place: "【已預約 18:00】焼肉 和牛のたか 新市街店", cat: "餐費", pay: "信用卡 (VISA/Master/JCB)", amount: 18000, note: "熊本黑毛和牛與阿蘇赤牛燒肉大餐" },
+      { day: "Day 2 (1/22)", place: "上下通・新市街藥妝＆酷MA萌廣場周邊", cat: "購物", pay: "信用卡 (VISA/Master/JCB)", amount: 15000, note: "免稅藥妝與伴手禮" },
+      { day: "Day 3 (1/23)", place: "大砲拉麵 本店（久留米）＋ 柳川蒸籠鰻魚飯（方案2）", cat: "餐費", pay: "日幣現金", amount: 12000, note: "昔拉麵＋煎餃，若去柳川加吃鰻魚飯" },
+      { day: "Day 4 (1/24)", place: "天草松島海鮮丼 ＋ A列車吧檯特調飲品", cat: "餐費", pay: "日幣現金", amount: 8500, note: "新鮮海味與列車限定飲料" },
+      { day: "Day 5 (1/25)", place: "武雄溫泉佐賀牛便當（カイロ堂）＆ 蔦屋星巴克", cat: "餐費", pay: "信用卡 (VISA/Master/JCB)", amount: 8000, note: "九州駅弁冠軍佐賀牛便當" },
+      { day: "Day 6 (1/26)", place: "博多運河城・天神地下街・博多站牛腸鍋＆伴手禮", cat: "購物", pay: "信用卡 (VISA/Master/JCB)", amount: 25000, note: "鋼彈基地、服飾、博多銘品藏" },
+      { day: "Day 7 (1/27)", place: "阿蘇草千里赤牛丼＆黑川溫泉甜點小吃", cat: "餐費", pay: "日幣現金", amount: 9000, note: "阿蘇澤西鮮奶、溫泉蛋" },
+      { day: "Day 8 (1/28)", place: "肥後よかモン市場＆阿蘇熊本機場免稅店", cat: "購物", pay: "信用卡 (VISA/Master/JCB)", amount: 15000, note: "最後伴手禮採買" }
+    ];
+
+    // ==================== 210 JAPANESE PHRASES (7 CATEGORIES x 30) ====================
+    var jpCategories = [
+      {
+        tabId: "tab-jp-airport",
+        title: "✈️ 機場通關・巴士・租網日文（30句）",
+        phrases: [
+          { s: "入境", zh: "我們一家三口來觀光旅遊 8 天。", jp: "家族三人で8日間、観光に来ました。", r: "Kazoku sannin de yōkakan, kankō ni kimashita." },
+          { s: "入境", zh: "我們全程住在熊本站前的 Route-Inn 飯店。", jp: "ホテルルートイン熊本駅前に滞在します。", r: "Hoteru Rūto-In Kumamoto-ekimae ni taizai shimasu." },
+          { s: "入境", zh: "這是我的 Visit Japan Web QR Code。", jp: "こちらがVisit Japan WebのQRコードです。", r: "Kochira ga Visit Japan Web no QR kōdo desu." },
+          { s: "行李", zh: "請問華航的行李轉盤是幾號？", jp: "チャイナエアラインの手荷物受取所は何番ですか？", r: "Chaina Earain no tenimotsu uketorijo wa nanban desu ka?" },
+          { s: "行李", zh: "我的行李箱還沒出來，可以幫我查詢嗎？", jp: "スーツケースがまだ出てきません。調べていただけますか？", r: "Sūtsukēsu ga mada detekimasen. Shirabete itadakemasu ka?" },
+          { s: "行李", zh: "請問哪裡有行李推車？", jp: "手荷物カートはどこにありますか？", r: "Tenimotsu kāto wa doko ni arimasu ka?" },
+          { s: "巴士", zh: "請問往 JR 熊本站前的第 4 月台在哪裡？", jp: "JR熊本駅前行きの4番のりばはどこですか？", r: "JR Kumamoto-ekimae-yuki no yonban noriba wa doko desu ka?" },
+          { s: "巴士", zh: "請問這班車有停「JR 熊本站前」嗎？", jp: "このバスはJR熊本駅前に止まりますか？", r: "Kono basu wa JR Kumamoto-ekimae ni tomarimasu ka?" },
+          { s: "巴士", zh: "我要買 3 張往 JR 熊本站前的車票。", jp: "JR熊本駅前までの切符を3枚ください。", r: "JR Kumamoto-ekimae made no kippu o sanmai kudasai." },
+          { s: "巴士", zh: "上車可以用信用卡感應付款嗎？", jp: "クレジットカードのタッチ決済で乗れますか？", r: "Kurejitto kādo no tatchi kessai de noremasu ka?" },
+          { s: "巴士", zh: "請問大件行李可以放進下層行李艙嗎？", jp: "大きい荷物を下のトランクに入れてもいいですか？", r: "Ōkii nimotsu o shita no toranku ni irete mo ii desu ka?" },
+          { s: "巴士", zh: "請問下一班往熊本站的車是幾點？", jp: "次の熊本駅行きのバスは何時ですか？", r: "Tsugi no Kumamoto-eki-yuki no basu wa nanji desu ka?" },
+          { s: "設施", zh: "請問洗手間在哪裡？", jp: "お手洗いはどこですか？", r: "Otearai wa doko desu ka?" },
+          { s: "設施", zh: "請問有免費 Wi-Fi 嗎？", jp: "無料Wi-Fiはありますか？", r: "Muryō Wi-Fi wa arimasu ka?" },
+          { s: "設施", zh: "請問哪裡有便利商店或自動販賣機？", jp: "コンビニや自動販売機はどこですか？", r: "Konbini ya jidōhanbaiki wa doko desu ka?" },
+          { s: "設施", zh: "請問哪裡可以換零錢或使用 ATM？", jp: "両替機やATMはどこにありますか？", r: "Ryōgaeki ya ATM wa doko ni arimasu ka?" },
+          { s: "報到", zh: "請問中華航空的報到櫃檯在哪裡？", jp: "チャイナエアラインのチェックインカウンターはどこですか？", r: "Chaina Earain no chekkuin kauntā wa doko desu ka?" },
+          { s: "報到", zh: "我們有 3 個人，想安排坐在一起。", jp: "3人です。並びの席をお願いできますか？", r: "Sannin desu. Narabi no seki o onegai dekimasu ka?" },
+          { s: "報到", zh: "請問這件行李可以隨身帶上飛機嗎？", jp: "この荷物は機内に持ち込めますか？", r: "Kono nimotsu wa kinai ni mochikomemasu ka?" },
+          { s: "報到", zh: "裡面沒有電池，也沒有液體。", jp: "中にバッテリーや液体は入っていません。", r: "Naka ni batterī ya ekitai wa haitte imasen." },
+          { s: "報到", zh: "請問這件行李有多重？", jp: "この荷物の重さはどのくらいですか？", r: "Kono nimotsu no omosa wa donokurai desu ka?" },
+          { s: "報到", zh: "請幫我貼上易碎品標籤。", jp: "壊れ物のシールを貼っていただけますか？", r: "Kowaremono no shīru o hatte itadakemasu ka?" },
+          { s: "安檢", zh: "請問行動電源要拿出來嗎？", jp: "モバイルバッテリーは出した方がいいですか？", r: "Mobairu batterī wa dashita hō ga ii desu ka?" },
+          { s: "安檢", zh: "請問登機門在幾號？", jp: "搭乗口は何番ですか？", r: "Tōjōguchi wa nanban desu ka?" },
+          { s: "安檢", zh: "請問幾點開始登機？", jp: "搭乗開始は何時ですか？", r: "Tōjō kaishi wa nanji desu ka?" },
+          { s: "免稅", zh: "請問免稅店開到幾點？", jp: "免税店は何時まで開いていますか？", r: "Menzeiten wa nanji made aite imasu ka?" },
+          { s: "免稅", zh: "這個可以手提上飛機嗎？", jp: "これは機内に持ち込めますか？", r: "Kore wa kinai ni mochikomemasu ka?" },
+          { s: "免稅", zh: "請幫我裝進免稅袋裡。", jp: "免税用の袋に入れてください。", r: "Menzeiyō no fukuro ni irete kudasai." },
+          { s: "機上", zh: "可以給我一條毛毯嗎？", jp: "ブランケットを1枚いただけますか？", r: "Buranketto o ichimai itadakemasu ka?" },
+          { s: "感謝", zh: "非常感謝您的協助！", jp: "ご親切にありがとうございます。", r: "Goshinsetsu ni arigatō gozaimasu." }
+        ]
+      },
+      {
+        tabId: "tab-jp-transit",
+        title: "🚆 JR PASS・新幹線・市電・巴士日文（30句）",
+        phrases: [
+          { s: "JR窗口", zh: "不好意思，我要兌換 JR 北九州 PASS 5日券（3份）。", jp: "すみません、JR北部九州版レールパス5日間を3名分引き換えたいです。", r: "Sumimasen, JR Hokubu-Kyūshū-ban Rēru Pasu itsukakan o sanmeibun hikikaetai desu." },
+          { s: "JR窗口", zh: "請從 1 月 23 日開始啟用。", jp: "1月23日から利用開始でお願いします。", r: "Ichigatsu nijūsan-nichi kara riyō kaishi de onegai shimasu." },
+          { s: "JR窗口", zh: "我要預約這張申請表上的指定席，總共 3 位。", jp: "この申込書の指定席を3名分予約したいです。", r: "Kono mōshikomisho no shiteiseki o sanmeibun yoyaku shitai desu." },
+          { s: "JR窗口", zh: "如果可以，A 列車請幫我們劃右側靠海的座位。", jp: "できれば、A列車は右側の海側の席をお願いします。", r: "Dekireba, Ē-ressha wa migigawa no umigawa no seki o onegai shimasu." },
+          { s: "JR窗口", zh: "我們 3 個人希望坐在一起。", jp: "3人並びの席でお願いします。", r: "Sannin narabi no seki de onegai shimasu." },
+          { s: "JR窗口", zh: "如果這班客滿，請問下一班還有空位嗎？", jp: "満席の場合、次の列車は空いていますか？", r: "Manseki no baai, tsugi no ressha wa aite imasu ka?" },
+          { s: "JR窗口", zh: "請問這張 PASS 還能免費劃幾次指定席？", jp: "このパスであと何回指定席を予約できますか？", r: "Kono pasu de ato nankai shiteiseki o yoyaku dekimasu ka?" },
+          { s: "JR窗口", zh: "請問我可以更改這張指定席的時間嗎？", jp: "この指定席の時間を変更できますか？", r: "Kono shiteiseki no jikan o henkō dekimasu ka?" },
+          { s: "改札口", zh: "持 JR PASS 是走這個自動剪票口嗎？", jp: "JRパスはこの自動改札機を通れますか？", r: "JR pasu wa kono jidō kaisatsuki o tōremasu ka?" },
+          { s: "改札口", zh: "請問新幹線的轉乘閘門在哪裡？", jp: "新幹線の乗換改札口はどこですか？", r: "Shinkansen no norikae kaisatsuguchi wa doko desu ka?" },
+          { s: "月台", zh: "請問「さくら 744号」在第幾月台搭車？", jp: "さくら744号は何番のりばですか？", r: "Sakura nanahyaku-yonjūyon-gō wa nanban noriba desu ka?" },
+          { s: "月台", zh: "請問自由席是第幾節車廂？", jp: "自由席は何号車ですか？", r: "Jiyūseki wa nangōsha desu ka?" },
+          { s: "月台", zh: "請問這班車有停「久留米／新鳥栖」嗎？", jp: "この列車は久留米（新鳥栖）に止まりますか？", r: "Kono ressha wa Kurume (Shin-Tosu) ni tomarimasu ka?" },
+          { s: "月台", zh: "請問往武雄溫泉的特急接力海鷗號在哪裡搭？", jp: "武雄温泉行きのリレーかもめは何番線ですか？", r: "Takeo-Onsen-yuki no Rirē Kamome wa nanbansen desu ka?" },
+          { s: "車內", zh: "不好意思，這是我們的座位。", jp: "すみません、ここは私たちの席です。", r: "Sumimasen, koko wa watashitachi no seki desu." },
+          { s: "車內", zh: "不好意思，可以把椅背往後傾一點嗎？", jp: "すみません、シートを倒してもよろしいですか？", r: "Sumimasen, shīto o taoshite mo yoroshii desu ka?" },
+          { s: "市電", zh: "我要買 3 張熊本市電一日券。", jp: "熊本市電の一日乗車券を3枚ください。", r: "Kumamoto Shiden no ichinichi jōshaken o sanmai kudasai." },
+          { s: "市電", zh: "請問這班市電是「A 系統」往熊本站嗎？", jp: "この市電は熊本駅前行きのA系統ですか？", r: "Kono shiden wa Kumamoto-ekimae-yuki no Ē-keitō desu ka?" },
+          { s: "市電", zh: "這班車有到「水前寺公園／水道町」嗎？", jp: "水前寺公園（水道町）へ行きますか？", r: "Suizenji-kōen (Suidōchō) e ikimasu ka?" },
+          { s: "巴士", zh: "請問這班西鐵巴士有經過「御井町」嗎？", jp: "このバスは御井町を通りますか？", r: "Kono basu wa Miimachi o tōrimasu ka?" },
+          { s: "巴士", zh: "請問可以用 Suica / ICOCA 刷卡嗎？", jp: "SuicaやICOCAは使えますか？", r: "Suica ya ICOCA wa tsukaemasu ka?" },
+          { s: "巴士", zh: "不好意思，我下一站要下車。", jp: "すみません、次で降ります。", r: "Sumimasen, tsugi de orimasu." },
+          { s: "計程車", zh: "不好意思，請載我們到高良大社山頂停車場。", jp: "すみません、高良大社の山頂駐車場までお願いします。", r: "Sumimasen, Kōra-taisha no sanchō chūshajō made onegai shimasu." },
+          { s: "計程車", zh: "請載我們到「ホテルルートイン熊本駅前」。", jp: "ホテルルートイン熊本駅前までお願いします。", r: "Hoteru Rūto-In Kumamoto-ekimae made onegai shimasu." },
+          { s: "計程車", zh: "請問大概需要多少車資與時間？", jp: "料金と時間はだいたいどれくらいかかりますか？", r: "Ryōkin to jikan wa daitai dorekurai kakarimasu ka?" },
+          { s: "計程車", zh: "請問可以刷信用卡嗎？", jp: "クレジットカードは使えますか？", r: "Kurejitto kādo wa tsukaemasu ka?" },
+          { s: "渡輪", zh: "我要買 3 張往天草松島港的來回船票。", jp: "天草松島港までの往復乗船券を3枚ください。", r: "Amakusa Matsushima-kō made no ōfuku jōsenken o sanmai kudasai." },
+          { s: "置物櫃", zh: "請問哪裡有可以放大型行李箱的置物櫃？", jp: "大きいスーツケースが入るコインロッカーはどこですか？", r: "Ōkii sūtsukēsu ga hairu koin rokkā wa doko desu ka?" },
+          { s: "延誤", zh: "請問列車有誤點嗎？大概延遲幾分鐘？", jp: "列車は遅れていますか？何分くらい遅れていますか？", r: "Ressha wa okurete imasu ka? Nanpun kurai okurete imasu ka?" },
+          { s: "問路", zh: "請問往白川口（東口）要往哪邊走？", jp: "白川口（東口）はどちらですか？", r: "Shirakawaguchi (Higashiguchi) wa dochira desu ka?" }
+        ]
+      },
+      {
+        tabId: "tab-jp-hotel",
+        title: "🏨 飯店入住・連住・退房日文（30句）",
+        phrases: [
+          { s: "入住", zh: "你好，我有預約今天入住，我們住 7 晚。", jp: "こんにちは、チェックインをお願いします。7泊の予約です。", r: "Konnichiwa, chekkuin o onegai shimasu. Nanahaku no yoyaku desu." },
+          { s: "入住", zh: "這是我們的護照和預約確認單。", jp: "こちらがパスポートと予約確認書です。", r: "Kochira ga pasupōto to yoyaku kakuninsho desu." },
+          { s: "入住", zh: "請問費用已經在網路上付清了嗎？", jp: "宿泊料金はすでにオンラインで支払い済みですか？", r: "Shukuhaku ryōkin wa sudeni onrain de shiharai-zumi desu ka?" },
+          { s: "入住", zh: "請問需要另外付住宿稅嗎？", jp: "宿泊税を別途支払う必要がありますか？", r: "Shukuhakuzei o betto shiharau hitsuyō ga arimasu ka?" },
+          { s: "入住", zh: "請問早餐時間是幾點到幾點？在哪一樓？", jp: "朝食は何時から何時まで、何階ですか？", r: "Chōshoku wa nanji kara nanji made, nangai desu ka?" },
+          { s: "入住", zh: "請問大浴場的開放時間是幾點？需要帶房間毛巾嗎？", jp: "大浴場は何時までですか？部屋のタオルを持っていきますか？", r: "Daiyokujō wa nanji made desu ka? Heya no taoru o motte ikimasu ka?" },
+          { s: "入住", zh: "請問房卡可以多給我一張嗎？", jp: "ルームキーをもう1枚いただけますか？", r: "Rūmukī o mō ichimai itadakemasu ka?" },
+          { s: "入住", zh: "請問 Wi-Fi 密碼寫在哪裡？", jp: "Wi-Fiのパスワードはどこに書いてありますか？", r: "Wi-Fi no pasuwādo wa doko ni kaite arimasu ka?" },
+          { s: "設施", zh: "請問自助洗衣機和烘衣機在哪一樓？", jp: "コインランドリーは何階にありますか？", r: "Koin randorī wa nangai ni arimasu ka?" },
+          { s: "設施", zh: "請問大廳有微波爐和製冰機嗎？", jp: "電子レンジと製氷機はありますか？", r: "Denshi renji to seihyōki wa arimasu ka?" },
+          { s: "設施", zh: "請問有免費的迎賓咖啡可以喝嗎？", jp: "ロビーに無料のコーヒーはありますか？", r: "Robī ni muryō no kōhī wa arimasu ka?" },
+          { s: "連住", zh: "明天不需要整理房間，請幫我們換新毛巾就好。", jp: "明日は清掃不要です。新しいタオルだけお願いします。", r: "Ashita wa seisō fuyō desu. Atarashii taoru dake onegai shimasu." },
+          { s: "連住", zh: "不好意思，請幫我們補充牙刷和衛生紙。", jp: "すみません、歯ブラシとティッシュを補充していただけますか？", r: "Sumimasen, haburashi to tisshu o hojū shite itadakemasu ka?" },
+          { s: "連住", zh: "可以多借一個枕頭和一條毛毯嗎？", jp: "枕と毛布をもう一つお借りできますか？", r: "Makura to mōfu o mō hitotsu okari dekimasu ka?" },
+          { s: "連住", zh: "請問可以借行李秤重機嗎？", jp: "荷物の計量器をお借りできますか？", r: "Nimotsu no keiryōki o okari dekimasu ka?" },
+          { s: "連住", zh: "請問可以借雨傘嗎？", jp: "傘をお借りできますか？", r: "Kasa o okari dekimasu ka?" },
+          { s: "連住", zh: "請問可以借手機充電線或轉接頭嗎？", jp: "スマホの充電器をお借りできますか？", r: "Sumaho no jūdenki o okari dekimasu ka?" },
+          { s: "房務", zh: "不好意思，房間的暖氣好像不太熱。", jp: "すみません、部屋の暖房があまり効かないようです。", r: "Sumimasen, heya no danbō ga amari kikanai yō desu." },
+          { s: "房務", zh: "不好意思，我把房卡忘在房間裡了。", jp: "すみません、ルームキーを部屋に忘れてしまいました。", r: "Sumimasen, rūmukī o heya ni wasurete shimaimashita." },
+          { s: "房務", zh: "請問加濕空氣清淨機可以加水嗎？", jp: "加湿器に水を入れてもいいですか？", r: "Kashitsuki ni mizu o irete mo ii desu ka?" },
+          { s: "幫忙", zh: "請問可以幫我們叫一台計程車嗎？", jp: "タクシーを1台呼んでいただけますか？", r: "Takushī o ichidai yonde itadakemasu ka?" },
+          { s: "幫忙", zh: "請問可以幫我聯絡「焼肉 和牛のたか 新市街店」嗎？我們預約 18:00。", jp: "18時に予約している「焼肉 和牛のたか 新市街店」に連絡していただけますか？", r: "Jūhachiji ni yoyaku shite iru Yakiniku Wagyū no Taka Shinshigai-ten ni renraku shite itadakemasu ka?" },
+          { s: "幫忙", zh: "請問這附近哪裡有大型超市或藥妝店？", jp: "この近くに大きいスーパーやドラッグストアはありますか？", r: "Kono chikaku ni ōkii sūpā ya doraggusutoa wa arimasu ka?" },
+          { s: "包裹", zh: "請問我有寄網購包裹到飯店，已經到了嗎？", jp: "私宛ての荷物は届いていますか？", r: "Watashi ate no nimotsu wa todoite imasu ka?" },
+          { s: "退房", zh: "早安，我要辦理退房，這是房卡。", jp: "おはようございます、チェックアウトをお願いします。カードキーです。", r: "Ohayō gozaimasu, chekkuauto o onegai shimasu. Kādokī desu." },
+          { s: "退房", zh: "請問退房後可以寄放行李到下午 3 點嗎？", jp: "チェックアウト後、15時まで荷物を預かっていただけますか？", r: "Chekkuauto-go, jūgoji made nimotsu o azukatte itadakemasu ka?" },
+          { s: "退房", zh: "這是寄放行李的號碼牌，我要領取行李。", jp: "こちらが引換券です。荷物をお願いします。", r: "Kochira ga hikikaeken desu. Nimotsu o onegai shimasu." },
+          { s: "退房", zh: "請問去熊本機場的利木津巴士站在哪裡？", jp: "熊本空港行きのリムジンバス乗り場はどこですか？", r: "Kumamoto-kūkō-yuki no rimujin basu noriba wa doko desu ka?" },
+          { s: "退房", zh: "請問可以給我住宿收據嗎？", jp: "領収書をいただけますか？", r: "Ryōshūsho o itadakemasu ka?" },
+          { s: "感謝", zh: "這 7 晚受到你們很多照顧，謝謝！", jp: "7日間大変お世話になりました。ありがとうございました。", r: "Nanokakan taihen osewa ni narimashita. Arigatō gozaimashita." }
+        ]
+      },
+      {
+        tabId: "tab-jp-restaurant",
+        title: "🍽️ 餐廳預約・點餐・結帳日文（30句）",
+        phrases: [
+          { s: "預約", zh: "你好，我們有預約晚上 18:00，3 位（焼肉 和牛のたか）。", jp: "こんにちは、18時に3名で予約しています。", r: "Konnichiwa, jūhachiji ni sanmei de yoyaku shite imasu." },
+          { s: "候位", zh: "不好意思，我們 3 個人，現在有位子嗎？", jp: "すみません、3人ですが、今席は空いていますか？", r: "Sumimasen, sannin desu ga, ima seki wa aite imasu ka?" },
+          { s: "候位", zh: "請問大概要等多久？", jp: "だいたいどのくらい待ちますか？", r: "Daitai donokurai machimasu ka?" },
+          { s: "候位", zh: "請問要在這張單子上寫名字排隊嗎？", jp: "こちらの紙に名前を書いて待てばいいですか？", r: "Kochira no kami ni namae o kaite mateba ii desu ka?" },
+          { s: "座位", zh: "請給我們禁菸區（或包廂）的座位。", jp: "禁煙席（個室）をお願いします。", r: "Kin'enseki (koshitsu) o onegai shimasu." },
+          { s: "菜單", zh: "請問有中文或英文菜單嗎？", jp: "中国語か英語のメニューはありますか？", r: "Chūgokugo ka Eigo no menyū wa arimasu ka?" },
+          { s: "菜單", zh: "請問有附照片的菜單嗎？", jp: "写真付きのメニューはありますか？", r: "Shashin-tsuki no menyū wa arimasu ka?" },
+          { s: "點餐", zh: "不好意思，我們要點餐！", jp: "すみません、注文をお願いします。", r: "Sumimasen, chūmon o onegai shimasu." },
+          { s: "點餐", zh: "請問店裡最推薦的招牌菜是什麼？", jp: "おすすめの人気メニューは何ですか？", r: "Osusume no ninki menyū wa nan desu ka?" },
+          { s: "點餐", zh: "請給我這個 1 份，和那個 2 份。", jp: "これを1つと、あれを2つお願いします。", r: "Kore o hitotsu to, are o futatsu onegai shimasu." },
+          { s: "拉麵", zh: "拉麵的麵條硬度我要「普通／偏硬」。", jp: "麺の硬さは普通（カタ）でお願いします。", r: "Men no katasa wa futsū (kata) de onegai shimasu." },
+          { s: "拉麵", zh: "請幫我加一份替玉（加麵）。", jp: "替え玉を1つお願いします。", r: "Kaedama o hitotsu onegai shimasu." },
+          { s: "燒肉", zh: "請給我們和牛拼盤，再加一盤牛舌和白飯。", jp: "和牛の盛り合わせと、牛タン、ご飯をお願いします。", r: "Wagyū no moriawase to, gyūtan, gohan o onegai shimasu." },
+          { s: "燒肉", zh: "不好意思，可以幫我們換烤網嗎？", jp: "すみません、網を交換していただけますか？", r: "Sumimasen, ami o kōkan shite itadakemasu ka?" },
+          { s: "飲品", zh: "請給我一杯生啤酒，和兩杯無酒精烏龍茶。", jp: "生ビール1つと、烏龍茶を2つお願いします。", r: "Nama bīru hitotsu to, ūroncha o futatsu onegai shimasu." },
+          { s: "飲品", zh: "請問可以給我冰水（熱茶）嗎？", jp: "お水（温かいお茶）をいただけますか？", r: "Omizu (atatakai ocha) o itadakemasu ka?" },
+          { s: "飲食", zh: "請不要加蔥（芥末／生蛋）。", jp: "ネギ（わさび／生卵）抜きでお願いします。", r: "Negi (wasabi / namatamago) nuki de onegai shimasu." },
+          { s: "飲食", zh: "我不吃辣，請問這道菜會辣嗎？", jp: "辛いものが苦手です。これは辛いですか？", r: "Karai mono ga nigate desu. Kore wa karai desu ka?" },
+          { s: "飲食", zh: "請問這道菜裡面有含花生／甲殼類嗎？", jp: "これにピーナッツや甲殻類は入っていますか？", r: "Kore ni pīnattsu ya kōkakurui wa haitte imasu ka?" },
+          { s: "餐具", zh: "不好意思，可以多給我兩個小盤子嗎？", jp: "すみません、取り皿を2枚いただけますか？", r: "Sumimasen, torizara o nimai itadakemasu ka?" },
+          { s: "餐具", zh: "可以給我紙圍兜和濕紙巾嗎？", jp: "紙エプロンとおしぼりをいただけますか？", r: "Kami epuron to oshibori o itadakemasu ka?" },
+          { s: "續加", zh: "請問高麗菜絲和白飯可以免費續加嗎？", jp: "キャベツとご飯はおかわり自由ですか？", r: "Kyabetsu to gohan wa okawari jiyū desu ka?" },
+          { s: "續加", zh: "不好意思，我要續一碗白飯（高麗菜絲）。", jp: "すみません、ご飯（キャベツ）のおかわりをお願いします。", r: "Sumimasen, gohan (kyabetsu) no okawari o onegai shimasu." },
+          { s: "催菜", zh: "不好意思，我們點的菜好像還沒來。", jp: "すみません、注文した料理がまだ来ていないようです。", r: "Sumimasen, chūmon shita ryōri ga mada kite inai yō desu." },
+          { s: "外帶", zh: "請問這個可以外帶嗎？", jp: "これはテイクアウトできますか？", r: "Kore wa teikuauto dekimasu ka?" },
+          { s: "結帳", zh: "不好意思，我要結帳。", jp: "すみません、お会計をお願いします。", r: "Sumimasen, okaikei o onegai shimasu." },
+          { s: "結帳", zh: "請問可以刷信用卡（或用 Suica）嗎？", jp: "クレジットカード（Suica）で払えますか？", r: "Kurejitto kādo (Suica) de haraemasu ka?" },
+          { s: "結帳", zh: "請問可以給我收據嗎？", jp: "レシートをいただけますか？", r: "Reshīto o itadakemasu ka?" },
+          { s: "稱讚", zh: "真的超級好吃！謝謝款待！", jp: "とても美味しかったです！ごちそうさまでした。", r: "Totemo oishikatta desu! Gochisōsama deshita." },
+          { s: "廁所", zh: "不好意思，請問店裡洗手間在哪裡？", jp: "すみません、お手洗いはどちらですか？", r: "Sumimasen, otearai wa dochira desu ka?" }
+        ]
+      },
+      {
+        tabId: "tab-jp-shopping",
+        title: "🛍️ 藥妝・免稅・伴手禮購物日文（30句）",
+        phrases: [
+          { s: "免稅", zh: "不好意思，請問這間店可以辦理免稅嗎？", jp: "すみません、こちらは免税できますか？", r: "Sumimasen, kochira wa menzei dekimasu ka?" },
+          { s: "免稅", zh: "我要辦理免稅，這是我的護照。", jp: "免税でお願いします。こちらがパスポートです。", r: "Menzei de onegai shimasu. Kochira ga pasupōto desu." },
+          { s: "免稅", zh: "請問免稅結帳櫃檯在哪裡？", jp: "免税カウンターはどこですか？", r: "Menzei kauntā wa doko desu ka?" },
+          { s: "免稅", zh: "請問還差多少日幣就能達到免稅門檻？", jp: "免税まであと何円足りないですか？", r: "Menzei made ato nan'en tarinai desu ka?" },
+          { s: "免稅", zh: "這些要在日本國內馬上用，可以分開結帳嗎？", jp: "これは日本ですぐ使いたいので、別会計にできますか？", r: "Kore wa Nihon de sugu tsukaitai no de, betsukaikei ni dekimasu ka?" },
+          { s: "找貨", zh: "不好意思，請問你們有賣這張照片上的商品嗎？", jp: "すみません、この写真の商品はありますか？", r: "Sumimasen, kono shashin no shōhin wa arimasu ka?" },
+          { s: "找貨", zh: "請問這件商品放在哪一區？", jp: "この商品はどこに置いてありますか？", r: "Kono shōhin wa doko ni oite arimasu ka?" },
+          { s: "找貨", zh: "請問這個還有新的庫存嗎？", jp: "これの新しい在庫はありますか？", r: "Kore no atarashii zaiko wa arimasu ka?" },
+          { s: "找貨", zh: "請問有其他顏色或尺寸（S / M / L）嗎？", jp: "他の色やサイズ（M／L）はありますか？", r: "Hoka no iro ya saizu (M/L) wa arimasu ka?" },
+          { s: "試穿", zh: "請問可以試穿嗎？試衣間在哪裡？", jp: "試着してもいいですか？試着室はどこですか？", r: "Shichaku shite mo ii desu ka? Shichakushitsu wa doko desu ka?" },
+          { s: "試穿", zh: "請問有大一號／小一號的嗎？", jp: "もう一つ大きい（小さい）サイズはありますか？", r: "Mō hitotsu ōkii (chiisai) saizu wa arimasu ka?" },
+          { s: "藥妝", zh: "請問這個維他命／藥品怎麼服用？", jp: "この薬はどうやって飲みますか？", r: "Kono kusuri wa dōyatte nomimasu ka?" },
+          { s: "藥妝", zh: "請問這兩種哪一個比較推薦？", jp: "この二つではどちらがおすすめですか？", r: "Kono futatsu de wa dochira ga osusume desu ka?" },
+          { s: "藥妝", zh: "請問有貼式的暖暖包嗎？", jp: "貼るカイロはありますか？", r: "Haru kairo wa arimasu ka?" },
+          { s: "伴手禮", zh: "請問這個伴手禮的保存期限到什麼時候？", jp: "このお土産の賞味期限はいつまでですか？", r: "Kono omiyage no shōmikigen wa itsu made desu ka?" },
+          { s: "伴手禮", zh: "請問這個需要冷藏嗎？可以常溫帶回國嗎？", jp: "これは冷蔵が必要ですか？常温で持ち帰れますか？", r: "Kore wa reizō ga hitsuyō desu ka? Jōon de mochikaeremasu ka?" },
+          { s: "伴手禮", zh: "請問這是獨立小包裝的嗎？", jp: "これは個包装になっていますか？", r: "Kore wa kohōsō ni natte imasu ka?" },
+          { s: "伴手禮", zh: "請問熊本／博多最受歡迎的伴手禮是什麼？", jp: "熊本（博多）で一番人気のお土産は何ですか？", r: "Kumamoto (Hakata) de ichiban ninki no omiyage wa nan desu ka?" },
+          { s: "優惠", zh: "請問可以使用這張優惠券嗎？", jp: "このクーポンは使えますか？", r: "Kono kūpon wa tsukaemasu ka?" },
+          { s: "袋子", zh: "請給我一個大提袋（我知道需要付費）。", jp: "大きいレジ袋を1枚お願いします。", r: "Ōkii rejibukuro o ichimai onegai shimasu." },
+          { s: "袋子", zh: "不需要塑膠袋，我有自備購物袋。", jp: "レジ袋は結構です。エコバッグがあります。", r: "Rejibukuro wa kekkō desu. Ekobaggu ga arimasu." },
+          { s: "袋子", zh: "這個是要送人的，可以多給我兩個紙袋嗎？", jp: "プレゼント用なので、小分けの袋を2枚いただけますか？", r: "Purezento-yō na no de, kowake no fukuro o nimai itadakemasu ka?" },
+          { s: "包裝", zh: "這是易碎品，請幫我用氣泡紙包好。", jp: "壊れ物なので、プチプチで包んでいただけますか？", r: "Kowaremono na no de, puchipuchi de tsutsunde itadakemasu ka?" },
+          { s: "結帳", zh: "請問可以用信用卡一次付清嗎？", jp: "クレジットカードの一括払いでお願いします。", r: "Kurejitto kādo no ikkatsubarai de onegai shimasu." },
+          { s: "結帳", zh: "請問總共多少錢？", jp: "全部でいくらですか？", r: "Zenbu de ikura desu ka?" },
+          { s: "結帳", zh: "請問可以用 Apple Pay（感應支付）嗎？", jp: "タッチ決済は使えますか？", r: "Tatchi kessai wa tsukaemasu ka?" },
+          { s: "確認", zh: "不好意思，我先看看就好。", jp: "すみません、見ているだけです。", r: "Sumimasen, mite iru dake desu." },
+          { s: "確認", zh: "我要買這個，請幫我結帳。", jp: "これをください。", r: "Kore o kudasai." },
+          { s: "退換", zh: "不好意思，剛才結帳的品項好像多算了一個。", jp: "すみません、先ほどの会計で1点多く計算されているようです。", r: "Sumimasen, sakihodo no kaikei de itten ōku keisan sarete iru yō desu." },
+          { s: "營業", zh: "請問這間百貨公司營業到幾點？", jp: "このデパートは何時まで営業していますか？", r: "Kono depāto wa nanji made eigyō shite imasu ka?" }
+        ]
+      },
+      {
+        tabId: "tab-jp-sightseeing",
+        title: "⛩️ 景點購票・賞豚・遊船・溫泉日文（30句）",
+        phrases: [
+          { s: "購票", zh: "我要買 2 張大人票和 1 張國中生票。", jp: "大人2枚と中学生1枚をお願いします。", r: "Otona nimai to chūgakusei ichimai o onegai shimasu." },
+          { s: "購票", zh: "這是國中生的學生證（護照）。", jp: "こちらが中学生の学生証（パスポート）です。", r: "Kochira ga chūgakusei no gakuseishō (pasupōto) desu." },
+          { s: "購票", zh: "請問售票處在哪裡？", jp: "チケット売り場はどこですか？", r: "Chiketto uriba wa doko desu ka?" },
+          { s: "購票", zh: "請問最後入場時間是幾點？", jp: "最終入場は何時ですか？", r: "Saishū nyūjō wa nanji desu ka?" },
+          { s: "購票", zh: "請問有中文的導覽手冊嗎？", jp: "中国語のパンフレットはありますか？", r: "Chūgokugo no panfuretto wa arimasu ka?" },
+          { s: "熊本城", zh: "請問往熊本城天守閣的入口要怎麼走？", jp: "熊本城天守閣への入り口はどちらですか？", r: "Kumamoto-jō tenshukaku e no iriguchi wa dochira desu ka?" },
+          { s: "熊本城", zh: "請問城內有免費接駁車嗎？", jp: "城内に無料シャトルバスはありますか？", r: "Jōnai ni muryō shatoru basu wa arimasu ka?" },
+          { s: "部長", zh: "請問今天熊本部長幾點會出來表演？", jp: "今日のくまモンのステージは何時からですか？", r: "Kyō no Kumamon no sutēji wa nanji kara desu ka?" },
+          { s: "賞豚", zh: "你好，我們有預約天草賞海豚船班，3 位。", jp: "こんにちは、イルカウォッチングを3名で予約しています。", r: "Konnichiwa, iruka wotchingu o sanmei de yoyaku shite imasu." },
+          { s: "賞豚", zh: "請問幾點要在碼頭集合登船？", jp: "何時に乗り場に集合すればいいですか？", r: "Nanji ni noriba ni shūgō sureba ii desu ka?" },
+          { s: "賞豚", zh: "請問今天海象會很晃嗎？", jp: "今日は波が高いですか？", r: "Kyō wa nami ga takai desu ka?" },
+          { s: "柳川", zh: "我們 3 個人要搭冬季暖桌船遊船。", jp: "3人でこたつ舟に乗りたいです。", r: "Sannin de kotatsubune ni noritai desu." },
+          { s: "柳川", zh: "請問下船後回西鉄柳川站的免費接駁車末班是幾點？", jp: "下船後、西鉄柳川駅行きの無料シャトルバスの最終は何時ですか？", r: "Gesen-go, Nishitetsu-Yanagawa-eki-yuki no muryō shatoru basu no saishū wa nanji desu ka?" },
+          { s: "溫泉", zh: "我們 3 個人想泡武雄溫泉的家族貸切湯屋，現在有空房嗎？", jp: "3人で貸切湯を利用したいですが、今空いていますか？", r: "Sannin de kashikiriyu o riyō shitai desu ga, ima aite imasu ka?" },
+          { s: "溫泉", zh: "請問有租借毛巾嗎？", jp: "タオルのレンタルはありますか？", r: "Taoru no rentaru wa arimasu ka?" },
+          { s: "溫泉", zh: "請問泡湯費要投幣買券還是櫃檯付？", jp: "入浴料は券売機で買いますか？", r: "Nyūyokuryō wa kenbaiki de kaimasu ka?" },
+          { s: "圖書館", zh: "不好意思，請問圖書館裡面哪裡可以拍照？", jp: "すみません、図書館内で写真撮影ができる場所はどこですか？", r: "Sumimasen, toshokan-nai de shashin satsuei ga dekiru basho wa doko desu ka?" },
+          { s: "神社", zh: "請問御朱印在哪裡寫？", jp: "御朱印はどこでいただけますか？", r: "Goshuin wa doko de itadakemasu ka?" },
+          { s: "神社", zh: "請幫我寫一份御朱印，謝謝。", jp: "御朱印をお願いできますか？", r: "Goshuin o onegai dekimasu ka?" },
+          { s: "阿蘇", zh: "請問今天阿蘇火山口有開放參觀嗎？", jp: "今日、阿蘇火口の見学はできますか？", r: "Kyō, Aso kakō no kengaku wa dekimasu ka?" },
+          { s: "Klook", zh: "你好，我們參加 Klook 阿蘇一日遊，這是憑證。", jp: "こんにちは、Klookの阿蘇日帰りツアーに参加します。こちらがバウチャーです。", r: "Konnichiwa, Klook no Aso higaeri tsuā ni sanka shimasu. Kochira ga bauchā desu." },
+          { s: "Klook", zh: "請問下一站集合上車的時間是幾點？", jp: "次の集合時間は何時ですか？", r: "Tsugi no shūgō jikan wa nanji desu ka?" },
+          { s: "拍照", zh: "不好意思，可以幫我們全家拍一張合照嗎？", jp: "すみません、家族の写真を撮っていただけますか？", r: "Sumimasen, kazoku no shashin o totte itadakemasu ka?" },
+          { s: "拍照", zh: "按這個圓圈按鈕就可以了，非常感謝！", jp: "この丸いボタンを押すだけです。ありがとうございます！", r: "Kono marui botan o osu dake desu. Arigatō gozaimasu!" },
+          { s: "拍照", zh: "請問這裡可以拍照嗎？", jp: "ここで写真を撮ってもいいですか？", r: "Koko de shashin o totte mo ii desu ka?" },
+          { s: "紀念章", zh: "請問這裡有紀念印章可以蓋嗎？", jp: "記念スタンプはありますか？", r: "Kinen sutanpu wa arimasu ka?" },
+          { s: "動線", zh: "請問出口往哪裡走？", jp: "出口はどちらですか？", r: "Deguchi wa dochira desu ka?" },
+          { s: "動線", zh: "請問從這裡走到車站大概要幾分鐘？", jp: "ここから駅まで歩いて何分くらいかかりますか？", r: "Koko kara eki made aruite nanpun kurai kakarimasu ka?" },
+          { s: "天氣", zh: "請問今天山上會下雪嗎？", jp: "今日は山の上で雪が降りますか？", r: "Kyō wa yama no ue de yuki ga furimasu ka?" },
+          { s: "休息", zh: "請問這附近有可以休息喝茶的地方嗎？", jp: "この近くに休憩できるカフェはありますか？", r: "Kono chikaku ni kyūkei dekiru kafe wa arimasu ka?" }
+        ]
+      },
+      {
+        tabId: "tab-jp-sos",
+        title: "🆘 緊急求助・看病・遺失物日文（30句）",
+        phrases: [
+          { s: "求助", zh: "不好意思，請幫幫我！", jp: "すみません、助けてください！", r: "Sumimasen, tasukete kudasai!" },
+          { s: "語言", zh: "請問這裡有會說中文或英文的人嗎？", jp: "中国語か英語が話せる方はいますか？", r: "Chūgokugo ka Eigo ga hanaseru kata wa imasu ka?" },
+          { s: "語言", zh: "請講慢一點，或寫下來給我看。", jp: "もう少しゆっくり話してください。書いていただけますか？", r: "Mō sukoshi yukkuri hanashite kudasai. Kaite itadakemasu ka?" },
+          { s: "醫療", zh: "我的家人身體不舒服，請問附近有醫院嗎？", jp: "家族の具合が悪いです。近くに病院はありますか？", r: "Kazoku no guai ga warui desu. Chikaku ni byōin wa arimasu ka?" },
+          { s: "醫療", zh: "請幫我叫救護車（119）！", jp: "救急車を呼んでください！", r: "Kyūkyūsha o yonde kudasai!" },
+          { s: "症狀", zh: "我發燒而且喉嚨痛。", jp: "熱があって、喉が痛いです。", r: "Netsu ga atte, nodo ga itai desu." },
+          { s: "症狀", zh: "我肚子痛，而且有點想吐。", jp: "お腹が痛くて、吐き気がします。", r: "Onaka ga itakute, hakike ga shimasu." },
+          { s: "症狀", zh: "我頭暈而且感覺很冷。", jp: "めまいがして、寒気がします。", r: "Memai ga shite, samuke ga shimasu." },
+          { s: "症狀", zh: "我跌倒扭傷腳踝了。", jp: "転んで足首を捻挫しました。", r: "Koronde ashikubi o nenza shimashita." },
+          { s: "症狀", zh: "我有藥物過敏。", jp: "薬のアレルギーがあります。", r: "Kusuri no arerugī ga arimasu." },
+          { s: "藥局", zh: "請問這附近有開著的藥局嗎？", jp: "この近くに開いている薬局はありますか？", r: "Kono chikaku ni aite iru yakkyoku wa arimasu ka?" },
+          { s: "藥局", zh: "請給我退燒感冒藥（國中生可以吃的）。", jp: "中学生でも飲める風邪薬・解熱剤をください。", r: "Chūgakusei demo nomeru kazegusuri / genetsuzai o kudasai." },
+          { s: "藥局", zh: "請給我暈船藥和腸胃藥。", jp: "酔い止めと胃腸薬をください。", r: "Yoidome to ichōyaku o kudasai." },
+          { s: "藥局", zh: "請給我 OK 繃和消毒液。", jp: "絆創膏と消毒液をください。", r: "Bansōkō to shōdokueki o kudasai." },
+          { s: "保險", zh: "我有買海外旅遊保險，請開立診斷證明和收據。", jp: "海外旅行保険に入っています。診断書と領収書をお願いします。", r: "Kaigai ryokō hoken ni haitte imasu. Shindansho to ryōshūsho o onegai shimasu." },
+          { s: "遺失", zh: "不好意思，我的手機（錢包）不見了！", jp: "すみません、スマホ（財布）をなくしてしまいました。", r: "Sumimasen, sumaho (saifu) o nakushite shimaimashita." },
+          { s: "遺失", zh: "我把東西忘在剛才那班新幹線／巴士上了。", jp: "さっき乗った新幹線（バス）に忘れ物をしました。", r: "Sakki notta shinkansen (basu) ni wasuremono o shimashita." },
+          { s: "遺失", zh: "請問遺失物招領處在哪裡？", jp: "忘れ物センターはどこですか？", r: "Wasuremono sentā wa doko desu ka?" },
+          { s: "遺失", zh: "這是我的 JR PASS，不小心弄丟了怎麼辦？", jp: "JRパスを紛失してしまいました。どうすればいいですか？", r: "JR pasu o funshitsu shite shimaimashita. Dō sureba ii desu ka?" },
+          { s: "遺失", zh: "我的護照不見了，請問最近的警察局在哪裡？", jp: "パスポートをなくしました。一番近い交番はどこですか？", r: "Pasupōto o nakushimashita. Ichiban chikai kōban wa doko desu ka?" },
+          { s: "警局", zh: "請幫我報警（110）！", jp: "警察を呼んでください！", r: "Keisatsu o yonde kudasai!" },
+          { s: "警局", zh: "請問可以開立遺失證明書嗎？", jp: "紛失届出証明書を発行していただけますか？", r: "Funshitsu todokede shōmeisho o hakkō shite itadakemasu ka?" },
+          { s: "走散", zh: "我和家人走散了，請問可以借我打電話嗎？", jp: "家族とはぐれてしまいました。電話をお借りできますか？", r: "Kazoku to hagurete shimaimashita. Denwa o okari dekimasu ka?" },
+          { s: "迷路", zh: "我迷路了，請問我們現在在地圖上的哪裡？", jp: "道に迷いました。今、地図のどこにいますか？", r: "Michi ni mayoimashita. Ima, chizu no doko ni imasu ka?" },
+          { s: "交通", zh: "請問因大雪／地震列車停駛了嗎？有替代巴士嗎？", jp: "雪（地震）で電車は止まっていますか？代行バスはありますか？", r: "Yuki (jishin) de densha wa tomatte imasu ka? Daikō basu wa arimasu ka?" },
+          { s: "交通", zh: "請問現在哪裡可以避難？", jp: "どこへ避難すればいいですか？", r: "Doko e hinan sureba ii desu ka?" },
+          { s: "聯絡", zh: "我來自台灣，請幫我聯絡台北駐福岡經濟文化辦事處。", jp: "台湾から来ました。台北駐福岡経済文化弁事処に連絡したいです。", r: "Taiwan kara kimashita. Taihoku Chū-Fukuoka Keizai Bunka Benjisho ni renraku shitai desu." },
+          { s: "充電", zh: "我的手機沒電了，請問這裡可以借充電嗎？", jp: "スマホの充電が切れました。充電できる場所はありますか？", r: "Sumaho no jūden ga kiremashita. Jūden dekiru basho wa arimasu ka?" },
+          { s: "卡片", zh: "我的信用卡刷不過，可以改付現金嗎？", jp: "クレジットカードが通らないので、現金で払ってもいいですか？", r: "Kurejitto kādo ga tōranai no de, genkin de haratte mo ii desu ka?" },
+          { s: "感謝", zh: "真的非常感謝您救了我一命！", jp: "本当に助かりました。ありがとうございます！", r: "Hontō ni tasukarimashita. Arigatō gozaimasu!" }
+        ]
+      }
+    ];
+
+    // ==================== APPLICATION STATE ====================
+    function createDefaultState() {
+      return {
+        checklist: {},
+        seats: JSON.parse(JSON.stringify(defaultSeatData)),
+        config: { adults: 2, students: 1, rate: 0.215 },
+        transport: JSON.parse(JSON.stringify(defaultTransportRows)),
+        food: JSON.parse(JSON.stringify(defaultFoodRows))
+      };
+    }
+
+    var activeDayId = "day1";
+    var appState = loadLocalState();
+
+    function normalizeState(raw) {
+      var def = createDefaultState();
+      if (!raw || typeof raw !== "object") return def;
+      var out = {
+        checklist: raw.checklist && typeof raw.checklist === "object" ? raw.checklist : {},
+        seats: Array.isArray(raw.seats) && raw.seats.length ? raw.seats : def.seats,
+        config: {
+          adults: raw.config && raw.config.adults != null ? Number(raw.config.adults) : 2,
+          students: raw.config && raw.config.students != null ? Number(raw.config.students) : 1,
+          rate: raw.config && raw.config.rate != null ? Number(raw.config.rate) : 0.215
+        },
+        transport: Array.isArray(raw.transport) ? raw.transport : def.transport,
+        food: Array.isArray(raw.food) ? raw.food : def.food
+      };
+      // Ensure airport limousine bus reflects updated ¥1,400 fare if still old ¥1,000
+      for (var i = 0; i < out.transport.length; i++) {
+        if (/利木津|機場巴士/.test(out.transport[i].name || "") && Number(out.transport[i].unit) === 1000) {
+          out.transport[i].unit = 1400;
+        }
+      }
+      return out;
+    }
+
+    function loadLocalState() {
+      // Check URL hash sync link first (#sync=...)
+      try {
+        if (window.location.hash && window.location.hash.indexOf("#sync=") === 0) {
+          var encoded = window.location.hash.slice(6);
+          var jsonStr = decodeURIComponent(escape(atob(encoded)));
+          var imported = normalizeState(JSON.parse(jsonStr));
+          safeSetStorage(STORAGE_KEY, JSON.stringify(imported));
+          setTimeout(function () { showToast("✅ 已從同行人同步連結載入最新行程與記帳！"); }, 400);
+          return imported;
+        }
+      } catch (e) {}
+
+      try {
+        var raw = safeGetStorage(STORAGE_KEY);
+        if (raw) return normalizeState(JSON.parse(raw));
+      } catch (e) {}
+      return createDefaultState();
+    }
+
+    function saveState(skipCloud) {
+      try {
+        safeSetStorage(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      if (!skipCloud && !isApplyingRemote && isCloudActive && db && currentUser) {
+        scheduleCloudPush();
+      }
+    }
+
+    // ==================== CLOUD COLLABORATION (FIRESTORE) ====================
+    function scheduleCloudPush() {
+      setSyncStatus("saving", "正在同步至雲端共編房間...");
+      clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = setTimeout(async function () {
+        if (!db || !currentUser || !isCloudActive) return;
+        try {
+          var nowStr = new Date().toLocaleTimeString("zh-TW", { hour12: false, hour: "2-digit", minute: "2-digit" });
+          var newHist = (lastRemoteMeta.history || []).slice(0, 4);
+          newHist.unshift(collabProfile.nickname + " 於 " + nowStr + " 更新了資料");
+          var roomRef = doc(db, "artifacts", APP_ID, "public", "data", "sharedTrips", collabProfile.roomId);
+          await setDoc(roomRef, {
+            stateJson: JSON.stringify(appState),
+            updatedBy: collabProfile.nickname,
+            updatedByUid: currentUser.uid,
+            updatedAtText: nowStr,
+            updatedAtMs: Date.now(),
+            history: newHist
+          }, { merge: true });
+          lastRemoteMeta = { by: collabProfile.nickname, at: nowStr, history: newHist };
+          setSyncStatus("online", "雲端即時同步中（所有同行人皆可見）");
+          updateSyncMetaBanner();
+        } catch (err) {
+          isCloudActive = false;
+          setSyncStatus("online", "本機自動儲存中（可於「同行共編」複製同步連結）");
+        }
+      }, 650);
+    }
+
+    function subscribeToRoom(roomId) {
+      if (unsubRoom) {
+        try { unsubRoom(); } catch (e) {}
+        unsubRoom = null;
+      }
+      if (!db || !currentUser) return;
+      try {
+        var roomRef = doc(db, "artifacts", APP_ID, "public", "data", "sharedTrips", roomId);
+        unsubRoom = onSnapshot(roomRef, function (snap) {
+          isCloudActive = true;
+          if (!snap.exists()) {
+            setSyncStatus("online", "雲端共編已連線（建立新房間資料中）");
+            scheduleCloudPush();
+            return;
+          }
+          var data = snap.data();
+          if (data) {
+            lastRemoteMeta = {
+              by: data.updatedBy || "",
+              at: data.updatedAtText || "",
+              history: Array.isArray(data.history) ? data.history : []
+            };
+            updateSyncMetaBanner();
+            if (data.stateJson && data.updatedByUid !== currentUser.uid) {
+              try {
+                isApplyingRemote = true;
+                appState = normalizeState(JSON.parse(data.stateJson));
+                safeSetStorage(STORAGE_KEY, JSON.stringify(appState));
+                renderAll();
+                showToast("🔄 已同步「" + (data.updatedBy || "旅伴") + "」的最新編輯");
+              } catch (e) {} finally {
+                isApplyingRemote = false;
+              }
+            }
+          }
+          setSyncStatus("online", "雲端即時同步中（所有同行人皆可見）");
+        }, function () {
+          // Graceful fallback on permission error without throwing console error
+          if (unsubRoom) { try { unsubRoom(); } catch (e) {} unsubRoom = null; }
+          isCloudActive = false;
+          setSyncStatus("online", "本機自動儲存中（可於「同行共編」複製同步連結）");
+          updateSyncMetaBanner();
+        });
+      } catch (e) {
+        isCloudActive = false;
+        setSyncStatus("online", "本機自動儲存中（可於「同行共編」複製同步連結）");
+      }
+    }
+
+    async function initCloudCollab() {
+      if (!firebaseConfig) {
+        setSyncStatus("online", "本機自動儲存中（可於「同行共編」複製同步連結）");
+        updateSyncMetaBanner();
+        return;
+      }
+      try {
+        setSyncStatus("saving", "正在連線雲端共編房間...");
+        var app = initializeApp(firebaseConfig);
+        // Pure in-memory persistence/cache to prevent Safari/iframe IndexedDB errors
+        auth = initializeAuth(app, { persistence: inMemoryPersistence });
+        db = initializeFirestore(app, { localCache: memoryLocalCache() });
+
+        if (!hasCustomCloudConfig && typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        if (typeof auth.authStateReady === "function") {
+          await auth.authStateReady();
+        }
+
+        onAuthStateChanged(auth, function (user) {
+          currentUser = user;
+          if (user) {
+            subscribeToRoom(collabProfile.roomId);
+          }
+        });
+      } catch (e) {
+        isCloudActive = false;
+        setSyncStatus("online", "本機自動儲存中（可於「同行共編」複製同步連結）");
+        updateSyncMetaBanner();
+      }
+    }
+
+    // ==================== GOOGLE NATURAL 1.0x JAPANESE SPEECH ENGINE ====================
+    var ttsAudio = document.getElementById("jpTtsAudio");
+    var currentSpeakBtn = null;
+
+    function clearSpeakBtnState() {
+      if (currentSpeakBtn) {
+        currentSpeakBtn.classList.remove("playing");
+        currentSpeakBtn.textContent = "🔊 自然發音";
+        currentSpeakBtn = null;
+      }
+    }
+
+    function speakJapanese(text, btnEl) {
+      if (!text) return;
+      clearSpeakBtnState();
+      if (btnEl) {
+        currentSpeakBtn = btnEl;
+        btnEl.classList.add("playing");
+        btnEl.textContent = "🔊 播放中...";
+      }
+
+      // Try Google Translate TTS via HTML5 <audio> (bypasses iPhone hardware mute switch)
+      try {
+        if (ttsAudio) {
+          ttsAudio.pause();
+          var url = "https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=" + encodeURIComponent(text);
+          ttsAudio.src = url;
+          ttsAudio.playbackRate = 1.0;
+          ttsAudio.onended = clearSpeakBtnState;
+          ttsAudio.onerror = function () {
+            fallbackWebSpeech(text);
+          };
+          var p = ttsAudio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(function () {
+              fallbackWebSpeech(text);
+            });
+          }
+          return;
+        }
+      } catch (e) {}
+      fallbackWebSpeech(text);
+    }
+
+    function fallbackWebSpeech(text) {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = "ja-JP";
+          u.rate = 1.0;
+          u.onend = clearSpeakBtnState;
+          u.onerror = clearSpeakBtnState;
+          window.speechSynthesis.speak(u);
+          return;
+        }
+      } catch (e) {}
+      clearSpeakBtnState();
+      showToast("此裝置不支援自動語音播放，請改用「大字出示」");
+    }
+
+    // ==================== CENTERED UNIVERSAL MODAL ====================
+    var modalEl = document.getElementById("universalModal");
+    var modalBody = document.getElementById("universalModalBody");
+
+    function openModal(html) {
+      modalBody.innerHTML = html;
+      modalEl.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modalEl.classList.remove("open");
+      modalBody.innerHTML = "";
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+    modalEl.addEventListener("click", function (ev) {
+      if (ev.target === modalEl) closeModal();
+    });
+
+    function openStreetViewModal(title, lat, lng) {
+      var embedUrl = "https://maps.google.com/maps?q=&layer=c&cbll=" + lat + "," + lng + "&cbp=12,0,0,0,0&output=svembed";
+      var directUrl = "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=" + lat + "," + lng;
+      openModal(
+        '<h3 style="margin:0 36px 10px 0;font-size:1.05rem;">👁️ 街景實景：' + escapeHtml(title) + '</h3>' +
+        '<iframe class="sv-frame" src="' + embedUrl + '" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>' +
+        '<div style="margin-top:12px;text-align:center;">' +
+        '<a class="btn-outline map" href="' + directUrl + '" target="_blank" rel="noopener noreferrer">🗺️ 在 Google Maps 開啟全螢幕街景</a>' +
+        '</div>'
+      );
+    }
+
+    function openJpZoomModal(zh, jp, romaji) {
+      openModal(
+        '<div class="big-jp-display">' +
+        '<div class="big-jp-zh">' + escapeHtml(zh) + '</div>' +
+        '<div class="big-jp-main">' + escapeHtml(jp) + '</div>' +
+        '<div class="big-jp-romaji">' + escapeHtml(romaji) + '</div>' +
+        '<button type="button" class="btn-primary" id="btnModalSpeak">🔊 1.0x 自然日文發音</button>' +
+        '</div>'
+      );
+      var btn = document.getElementById("btnModalSpeak");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          speakJapanese(jp, btn);
+        });
+      }
+    }
+
+    // ==================== RENDER: TIMELINE ====================
+    function getSeatById(id) {
+      for (var i = 0; i < appState.seats.length; i++) {
+        if (appState.seats[i].id === id) return appState.seats[i];
+      }
+      return null;
+    }
+
+    function renderDayTabs() {
+      var container = document.getElementById("dayTabsContainer");
+      var html = "";
+      for (var i = 0; i < daysData.length; i++) {
+        var d = daysData[i];
+        var activeCls = d.id === activeDayId ? " active" : "";
+        html += '<button type="button" class="day-tab' + activeCls + '" data-day="' + d.id + '">' +
+          '<span class="d-num">' + escapeHtml(d.dayLabel) + '</span>' +
+          '<span class="d-meta">' + escapeHtml(d.dateShort) + '</span>' +
+          '</button>';
+      }
+      container.innerHTML = html;
+
+      var btns = container.querySelectorAll(".day-tab");
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].addEventListener("click", function () {
+          activeDayId = this.getAttribute("data-day");
+          renderTimeline();
+        });
+      }
+    }
+
+    function renderTimeline() {
+      renderDayTabs();
+      var day = daysData[0];
+      for (var i = 0; i < daysData.length; i++) {
+        if (daysData[i].id === activeDayId) { day = daysData[i]; break; }
+      }
+
+      var planSwitchHtml = "";
+      if (day.isDay3Variant) {
+        planSwitchHtml =
+          '<div class="plan-switch-bar">' +
+          '<button type="button" class="plan-switch-btn' + (day.id === "day3_p1" ? " active" : "") + '" data-switch-day="day3_p1">⛩️ 方案 1：久留米水天宮悠閒版</button>' +
+          '<button type="button" class="plan-switch-btn' + (day.id === "day3_p2" ? " active" : "") + '" data-switch-day="day3_p2">🛶 方案 2：柳川冬季暖桌船＋鰻魚飯</button>' +
+          '</div>';
+      }
+
+      var html =
+        '<div class="day-header-card">' +
+        '<div class="day-header-top">' +
+        '<div>' +
+        '<div class="day-date-label">' + escapeHtml(day.dateFull) + '</div>' +
+        '<h2 class="day-main-title">' + escapeHtml(day.title) + '</h2>' +
+        '<p class="day-hotel">' + escapeHtml(day.hotel) + '</p>' +
+        '</div>' +
+        '</div>' +
+        '<div class="pass-pill' + (day.useJrPass ? "" : " neutral") + '">' + escapeHtml(day.passLabel) + '</div>' +
+        planSwitchHtml +
+        '</div>' +
+        '<div class="timeline-list">';
+
+      for (var k = 0; k < day.items.length; k++) {
+        var item = day.items[k];
+        var dispTime = item.time;
+        var dispTitle = item.title;
+
+        // Sync train times with Seat Reservation selector
+        if (item.seatSyncId) {
+          var seat = getSeatById(item.seatSyncId);
+          if (seat && seat.options && seat.options[seat.selectedIdx]) {
+            var opt = seat.options[seat.selectedIdx];
+            dispTime = opt.dep + " - " + opt.arr;
+            if (item.seatSyncId === "d5_in_1") {
+              dispTitle = "特急「" + opt.trainJp + "」武雄温泉 ➔ 新鳥栖（轉新幹線自由席返熊本）";
+            } else {
+              dispTitle = "「" + opt.trainJp + "」" + seat.fromJp + " ➔ " + seat.toJp;
+            }
+          }
+        }
+
+        html += '<article class="timeline-card">' +
+          '<div class="time-badge">⏰ ' + escapeHtml(dispTime) + '</div>' +
+          '<h3 class="tl-title">' + escapeHtml(dispTitle) + '</h3>' +
+          '<p class="tl-desc">' + escapeHtml(item.desc) + '</p>';
+
+        if (item.tags && item.tags.length) {
+          html += '<div class="tag-row">';
+          for (var t = 0; t < item.tags.length; t++) {
+            html += '<span class="tag-chip ' + (item.tags[t].cls || "") + '">' + escapeHtml(item.tags[t].text) + '</span>';
+          }
+          html += '</div>';
+        }
+
+        html += '<div class="action-row">';
+        if (item.map) {
+          html += '<a class="btn-outline map" href="' + escapeHtml(item.map) + '" target="_blank" rel="noopener noreferrer">📍 Google Maps 導航</a>';
+        }
+        if (item.sv) {
+          html += '<button type="button" class="btn-outline sv" data-sv-title="' + escapeHtml(dispTitle) + '" data-lat="' + item.sv.lat + '" data-lng="' + item.sv.lng + '">👁️ 入口/地標街景實景</button>';
+        }
+        html += '</div></article>';
+      }
+
+      html += '</div>';
+      var container = document.getElementById("timelineContent");
+      container.innerHTML = html;
+
+      var switchBtns = container.querySelectorAll("[data-switch-day]");
+      for (var s = 0; s < switchBtns.length; s++) {
+        switchBtns[s].addEventListener("click", function () {
+          activeDayId = this.getAttribute("data-switch-day");
+          renderTimeline();
+        });
+      }
+
+      var svBtns = container.querySelectorAll("[data-lat]");
+      for (var v = 0; v < svBtns.length; v++) {
+        svBtns[v].addEventListener("click", function () {
+          openStreetViewModal(
+            this.getAttribute("data-sv-title"),
+            this.getAttribute("data-lat"),
+            this.getAttribute("data-lng")
+          );
+        });
+      }
+    }
+
+    // ==================== RENDER: CHECKLIST ====================
+    function renderChecklist() {
+      var container = document.getElementById("checklistContainer");
+      var html = "";
+      for (var g = 0; g < checklistGroups.length; g++) {
+        var grp = checklistGroups[g];
+        html += '<div class="check-group"><h3 class="check-group-title">' + escapeHtml(grp.title) + '</h3>';
+        for (var i = 0; i < grp.items.length; i++) {
+          var it = grp.items[i];
+          var checked = Boolean(appState.checklist[it.id]);
+          html += '<label class="check-item' + (checked ? " done" : "") + '">' +
+            '<input type="checkbox" data-chk-id="' + it.id + '"' + (checked ? " checked" : "") + ' />' +
+            '<div><span class="check-text">' + escapeHtml(it.text) + '</span>' +
+            '<span class="check-sub">' + escapeHtml(it.sub) + '</span></div>' +
+            '</label>';
+        }
+        html += '</div>';
+      }
+      container.innerHTML = html;
+
+      var boxes = container.querySelectorAll("input[data-chk-id]");
+      for (var b = 0; b < boxes.length; b++) {
+        boxes[b].addEventListener("change", function () {
+          var id = this.getAttribute("data-chk-id");
+          appState.checklist[id] = this.checked;
+          saveState();
+          renderChecklist();
+        });
+      }
+    }
+
+    // ==================== RENDER: JR SEATS ====================
+    function buildJrOfficialTableHtml() {
+      var selectedSeats = [];
+      for (var i = 0; i < appState.seats.length; i++) {
+        if (appState.seats[i].selected) selectedSeats.push(appState.seats[i]);
+      }
+      var pax = (Number(appState.config.adults) || 2) + (Number(appState.config.students) || 1);
+
+      var rowsHtml = "";
+      if (!selectedSeats.length) {
+        rowsHtml = '<tr><td colspan="6" style="padding:14px;color:#64748b;">尚未勾選任何指定席班次</td></tr>';
+      } else {
+        for (var j = 0; j < selectedSeats.length; j++) {
+          var s = selectedSeats[j];
+          var opt = s.options[s.selectedIdx] || s.options[0];
+          rowsHtml += '<tr>' +
+            '<td><strong>' + (j + 1) + '</strong></td>' +
+            '<td>' + escapeHtml(s.dateJp) + '</td>' +
+            '<td><strong>' + escapeHtml(opt.trainJp) + '</strong></td>' +
+            '<td>' + escapeHtml(s.fromJp) + ' (' + escapeHtml(opt.dep) + ')</td>' +
+            '<td>' + escapeHtml(s.toJp) + ' (' + escapeHtml(opt.arr) + ')</td>' +
+            '<td>大人 ' + pax + '名' + (s.id === "d4_atrain" ? " (右側海側希望)" : " (並び席希望)") + '</td>' +
+            '</tr>';
+        }
+      }
+
+      return '<div class="jr-sheet-header">' +
+        '<div style="font-size:1.05rem;font-weight:900;">JR九州レールパス 指定席申込書（北部九州版 5日間）</div>' +
+        '<div style="font-size:0.82rem;color:#334155;">利用人数：大人 ' + pax + '名（禁煙席・できれば並び席希望）</div>' +
+        '</div>' +
+        '<table class="jr-sheet-table">' +
+        '<thead><tr><th>#</th><th>乗車日</th><th>列車名</th><th>乗車駅・発時刻</th><th>降車駅・着時刻</th><th>人数・備考</th></tr></thead>' +
+        '<tbody>' + rowsHtml + '</tbody>' +
+        '</table>';
+    }
+
+    function renderSeats() {
+      var count = 0;
+      for (var i = 0; i < appState.seats.length; i++) {
+        if (appState.seats[i].selected) count++;
+      }
+      var banner = document.getElementById("seatQuotaBanner");
+      banner.className = "quota-banner" + (count > 6 ? " over" : "");
+      banner.innerHTML =
+        '<span>已勾選指定席：<strong>' + count + ' / 6 次</strong>（免費額度）</span>' +
+        '<span>' + (count > 6 ? "⚠️ 超過 6 次免費額度，第 7 次起需另付指定席費！" : "✅ 在 6 次免費額度內，完美使用！") + '</span>';
+
+      document.getElementById("jrOfficialSheetPreview").innerHTML = buildJrOfficialTableHtml();
+
+      var container = document.getElementById("seatCardsContainer");
+      var html = "";
+      var seq = 0;
+      for (var k = 0; k < appState.seats.length; k++) {
+        var s = appState.seats[k];
+        if (s.selected) seq++;
+        var opt = s.options[s.selectedIdx] || s.options[0];
+        var optsHtml = "";
+        for (var o = 0; o < s.options.length; o++) {
+          optsHtml += '<option value="' + o + '"' + (o === s.selectedIdx ? " selected" : "") + '>' + escapeHtml(s.options[o].label) + '</option>';
+        }
+        html += '<div class="seat-card' + (s.selected ? " selected" : "") + '">' +
+          '<div class="seat-head">' +
+          '<div class="seat-head-left">' +
+          '<input type="checkbox" data-seat-toggle="' + k + '"' + (s.selected ? " checked" : "") + ' />' +
+          '<div><div class="seat-route">' + escapeHtml(s.day) + ' · ' + escapeHtml(s.route) + '</div>' +
+          '<span class="seat-badge">' + (s.selected ? "✅ 已納入劃位單 #" + seq : "⬜ 自由席（未佔用額度）") + '</span></div>' +
+          '</div>' +
+          '<button type="button" class="btn-outline" data-seat-zoom="' + k + '">🔍 單獨放大出示</button>' +
+          '</div>' +
+          '<label class="field-label">選擇班次（同步更新每日時間軸）：</label>' +
+          '<select class="form-select" data-seat-select="' + k + '">' + optsHtml + '</select>' +
+          '<div class="full-option-preview">🚄 完整班次：<strong>' + escapeHtml(opt.label) + '</strong></div>' +
+          '<div class="seat-tip">💡 ' + escapeHtml(s.tip) + '</div>' +
+          '</div>';
+      }
+      container.innerHTML = html;
+
+      var toggles = container.querySelectorAll("[data-seat-toggle]");
+      for (var t = 0; t < toggles.length; t++) {
+        toggles[t].addEventListener("change", function () {
+          var idx = Number(this.getAttribute("data-seat-toggle"));
+          appState.seats[idx].selected = this.checked;
+          saveState();
+          renderSeats();
+        });
+      }
+
+      var selects = container.querySelectorAll("[data-seat-select]");
+      for (var sl = 0; sl < selects.length; sl++) {
+        selects[sl].addEventListener("change", function () {
+          var idx = Number(this.getAttribute("data-seat-select"));
+          appState.seats[idx].selectedIdx = Number(this.value);
+          saveState();
+          renderSeats();
+          renderTimeline();
+        });
+      }
+
+      var zooms = container.querySelectorAll("[data-seat-zoom]");
+      for (var z = 0; z < zooms.length; z++) {
+        zooms[z].addEventListener("click", function () {
+          var idx = Number(this.getAttribute("data-seat-zoom"));
+          var s = appState.seats[idx];
+          var o = s.options[s.selectedIdx] || s.options[0];
+          var pax = (Number(appState.config.adults) || 2) + (Number(appState.config.students) || 1);
+          openModal(
+            '<div class="big-jp-display">' +
+            '<div class="big-jp-zh">JR 九州指定席 單一車次出示卡</div>' +
+            '<div class="big-jp-main">' + escapeHtml(s.dateJp) + ' ' + escapeHtml(o.trainJp) + '</div>' +
+            '<div style="font-size:1.35rem;font-weight:800;color:#1d4ed8;margin-bottom:10px;">' +
+            escapeHtml(s.fromJp) + ' (' + escapeHtml(o.dep) + ') ➔ ' + escapeHtml(s.toJp) + ' (' + escapeHtml(o.arr) + ')' +
+            '</div>' +
+            '<div style="font-size:1.05rem;font-weight:700;">大人 ' + pax + '名 · 禁煙席' + (s.id === "d4_atrain" ? " · 右側海側希望" : " · 並び席希望") + '</div>' +
+            '</div>'
+          );
+        });
+      }
+    }
+
+    // ==================== RENDER: TRANSPORT BUDGET ====================
+    function renderTransport() {
+      document.getElementById("cfgAdults").value = appState.config.adults;
+      document.getElementById("cfgStudents").value = appState.config.students;
+      document.getElementById("cfgRate").value = appState.config.rate;
+
+      var totalYen = 0;
+      var icYen = 0;
+      var cardYen = 0;
+      var cashYen = 0;
+
+      for (var i = 0; i < appState.transport.length; i++) {
+        var r = appState.transport[i];
+        var sub = (Number(r.unit) || 0) * (Number(r.qty) || 0);
+        totalYen += sub;
+        if ((r.pay || "").indexOf("Suica") !== -1) icYen += sub;
+        else if ((r.pay || "").indexOf("現金") !== -1) cashYen += sub;
+        else cardYen += sub;
+      }
+
+      var rate = Number(appState.config.rate) || 0.215;
+      document.getElementById("transportSummary").innerHTML =
+        '<div class="stat-box"><div class="stat-label">交通總預算</div><div class="stat-value">' + formatYen(totalYen) + '</div><div class="stat-sub">約 ' + formatTwd(totalYen, rate) + '</div></div>' +
+        '<div class="stat-box"><div class="stat-label">Suica / ICOCA 建議儲值</div><div class="stat-value">' + formatYen(icYen) + '</div><div class="stat-sub">約 ' + formatTwd(icYen, rate) + '</div></div>' +
+        '<div class="stat-box"><div class="stat-label">信用卡／預付小計</div><div class="stat-value">' + formatYen(cardYen) + '</div><div class="stat-sub">約 ' + formatTwd(cardYen, rate) + '</div></div>' +
+        '<div class="stat-box"><div class="stat-label">日幣現金小計</div><div class="stat-value">' + formatYen(cashYen) + '</div><div class="stat-sub">約 ' + formatTwd(cashYen, rate) + '</div></div>';
+
+      var listEl = document.getElementById("transportList");
+      var html = "";
+      for (var k = 0; k < appState.transport.length; k++) {
+        var row = appState.transport[k];
+        var subVal = (Number(row.unit) || 0) * (Number(row.qty) || 0);
+        var dayOpts = DAY_OPTIONS.map(function (d) {
+          return '<option value="' + escapeHtml(d) + '"' + (row.day === d ? " selected" : "") + '>' + escapeHtml(d) + '</option>';
+        }).join("");
+        var payOpts = PAYMENT_OPTIONS.map(function (p) {
+          return '<option value="' + escapeHtml(p) + '"' + (row.pay === p ? " selected" : "") + '>' + escapeHtml(p) + '</option>';
+        }).join("");
+
+        html += '<div class="expense-card">' +
+          '<div class="expense-card-top">' +
+          '<span class="item-index-badge">#' + (k + 1) + '</span>' +
+          '<button type="button" class="btn-danger-sm" data-tr-del="' + k + '">刪除</button>' +
+          '</div>' +
+          '<div class="expense-grid">' +
+          '<div><label class="field-label">天數</label><select class="form-select" data-tr-idx="' + k + '" data-tr-field="day">' + dayOpts + '</select></div>' +
+          '<div><label class="field-label">交通項目名稱</label><textarea class="auto-grow" rows="1" data-tr-idx="' + k + '" data-tr-field="name">' + escapeHtml(row.name) + '</textarea></div>' +
+          '<div><label class="field-label">支付方式</label><select class="form-select" data-tr-idx="' + k + '" data-tr-field="pay">' + payOpts + '</select></div>' +
+          '<div class="expense-money-row">' +
+          '<div class="money-group"><label class="field-label">單價 (¥)</label><input type="number" class="money-input" data-tr-idx="' + k + '" data-tr-field="unit" value="' + (Number(row.unit) || 0) + '" /></div>' +
+          '<div class="money-group"><label class="field-label">人數/數量</label><input type="number" class="num-small" data-tr-idx="' + k + '" data-tr-field="qty" value="' + (Number(row.qty) || 0) + '" /></div>' +
+          '<div class="money-group"><label class="field-label">小計 (¥)</label><span class="money-subtotal">' + formatYen(subVal) + '</span></div>' +
+          '</div>' +
+          '<div><label class="field-label">備註</label><textarea class="auto-grow" rows="1" data-tr-idx="' + k + '" data-tr-field="note">' + escapeHtml(row.note || "") + '</textarea></div>' +
+          '</div></div>';
+      }
+      listEl.innerHTML = html;
+      autoGrowAll();
+
+      var inputs = listEl.querySelectorAll("[data-tr-idx]");
+      for (var inp = 0; inp < inputs.length; inp++) {
+        inputs[inp].addEventListener("change", function () {
+          var idx = Number(this.getAttribute("data-tr-idx"));
+          var field = this.getAttribute("data-tr-field");
+          appState.transport[idx][field] = (field === "unit" || field === "qty") ? Number(this.value) : this.value;
+          saveState();
+          renderTransport();
+        });
+      }
+
+      var dels = listEl.querySelectorAll("[data-tr-del]");
+      for (var dl = 0; dl < dels.length; dl++) {
+        dels[dl].addEventListener("click", function () {
+          var idx = Number(this.getAttribute("data-tr-del"));
+          appState.transport.splice(idx, 1);
+          saveState();
+          renderTransport();
+        });
+      }
+    }
+
+    // ==================== RENDER: FOOD & SHOPPING ====================
+    function renderFood() {
+      var totalYen = 0;
+      var foodYen = 0;
+      var shopYen = 0;
+      for (var i = 0; i < appState.food.length; i++) {
+        var r = appState.food[i];
+        var amt = Number(r.amount) || 0;
+        totalYen += amt;
+        if (r.cat === "購物") shopYen += amt;
+        else foodYen += amt;
+      }
+      var rate = Number(appState.config.rate) || 0.215;
+
+      document.getElementById("foodSummary").innerHTML =
+        '<div class="stat-box"><div class="stat-label">餐費＋購物總計</div><div class="stat-value">' + formatYen(totalYen) + '</div><div class="stat-sub">約 ' + formatTwd(totalYen, rate) + '</div></div>' +
+        '<div class="stat-box"><div class="stat-label">餐費小計</div><div class="stat-value">' + formatYen(foodYen) + '</div><div class="stat-sub">約 ' + formatTwd(foodYen, rate) + '</div></div>' +
+        '<div class="stat-box"><div class="stat-label">購物小計</div><div class="stat-value">' + formatYen(shopYen) + '</div><div class="stat-sub">約 ' + formatTwd(shopYen, rate) + '</div></div>';
+
+      var listEl = document.getElementById("foodList");
+      var html = "";
+      for (var k = 0; k < appState.food.length; k++) {
+        var row = appState.food[k];
+        var dayOpts = DAY_OPTIONS.map(function (d) {
+          return '<option value="' + escapeHtml(d) + '"' + (row.day === d ? " selected" : "") + '>' + escapeHtml(d) + '</option>';
+        }).join("");
+        var payOpts = PAYMENT_OPTIONS.map(function (p) {
+          return '<option value="' + escapeHtml(p) + '"' + (row.pay === p ? " selected" : "") + '>' + escapeHtml(p) + '</option>';
+        }).join("");
+
+        html += '<div class="expense-card">' +
+          '<div class="expense-card-top">' +
+          '<span class="item-index-badge">#' + (k + 1) + '</span>' +
+          '<button type="button" class="btn-danger-sm" data-fd-del="' + k + '">刪除</button>' +
+          '</div>' +
+          '<div class="expense-grid">' +
+          '<div><label class="field-label">天數</label><select class="form-select" data-fd-idx="' + k + '" data-fd-field="day">' + dayOpts + '</select></div>' +
+          '<div><label class="field-label">餐廳／商店地點</label><textarea class="auto-grow" rows="1" data-fd-idx="' + k + '" data-fd-field="place">' + escapeHtml(row.place) + '</textarea></div>' +
+          '<div class="expense-money-row">' +
+          '<div class="money-group"><label class="field-label">類別</label><select class="form-select" style="width:110px;" data-fd-idx="' + k + '" data-fd-field="cat"><option value="餐費"' + (row.cat === "餐費" ? " selected" : "") + '>🍜 餐費</option><option value="購物"' + (row.cat === "購物" ? " selected" : "") + '>🛍️ 購物</option></select></div>' +
+          '<div class="money-group"><label class="field-label">金額 (¥)</label><input type="number" class="money-input" data-fd-idx="' + k + '" data-fd-field="amount" value="' + (Number(row.amount) || 0) + '" /></div>' +
+          '<div class="money-group"><label class="field-label">折合台幣</label><span class="money-subtotal">' + formatTwd(row.amount, rate) + '</span></div>' +
+          '</div>' +
+          '<div><label class="field-label">支付方式</label><select class="form-select" data-fd-idx="' + k + '" data-fd-field="pay">' + payOpts + '</select></div>' +
+          '<div><label class="field-label">備註</label><textarea class="auto-grow" rows="1" data-fd-idx="' + k + '" data-fd-field="note">' + escapeHtml(row.note || "") + '</textarea></div>' +
+          '</div></div>';
+      }
+      listEl.innerHTML = html;
+      autoGrowAll();
+
+      var inputs = listEl.querySelectorAll("[data-fd-idx]");
+      for (var inp = 0; inp < inputs.length; inp++) {
+        inputs[inp].addEventListener("change", function () {
+          var idx = Number(this.getAttribute("data-fd-idx"));
+          var field = this.getAttribute("data-fd-field");
+          appState.food[idx][field] = field === "amount" ? Number(this.value) : this.value;
+          saveState();
+          renderFood();
+        });
+      }
+
+      var dels = listEl.querySelectorAll("[data-fd-del]");
+      for (var dl = 0; dl < dels.length; dl++) {
+        dels[dl].addEventListener("click", function () {
+          var idx = Number(this.getAttribute("data-fd-del"));
+          appState.food.splice(idx, 1);
+          saveState();
+          renderFood();
+        });
+      }
+    }
+
+    // ==================== RENDER: 210 JAPANESE PHRASEBOOK ====================
+    function renderPhraseCategory(cat, query) {
+      var panel = document.getElementById(cat.tabId);
+      if (!panel) return;
+      var q = (query || "").trim().toLowerCase();
+      var cardsHtml = "";
+      var matched = 0;
+      for (var i = 0; i < cat.phrases.length; i++) {
+        var p = cat.phrases[i];
+        if (q && (p.zh + p.jp + p.s + p.r).toLowerCase().indexOf(q) === -1) continue;
+        matched++;
+        cardsHtml += '<div class="jp-card">' +
+          '<div>' +
+          '<span class="jp-scene">' + escapeHtml(p.s) + '</span>' +
+          '<div class="jp-zh" style="margin-top:6px;">' + escapeHtml(p.zh) + '</div>' +
+          '<div class="jp-text" style="margin-top:4px;">' + escapeHtml(p.jp) + '</div>' +
+          '<div class="jp-romaji" style="margin-top:2px;">' + escapeHtml(p.r) + '</div>' +
+          '</div>' +
+          '<div class="jp-actions">' +
+          '<button type="button" class="btn-speak" data-jp-speak="' + i + '">🔊 自然發音</button>' +
+          '<button type="button" class="btn-zoom" data-jp-zoom="' + i + '">🔍 大字出示</button>' +
+          '</div></div>';
+      }
+
+      if (!panel.querySelector(".jp-search-box")) {
+        panel.innerHTML =
+          '<div class="section-card">' +
+          '<h2 class="section-title">' + escapeHtml(cat.title) + '</h2>' +
+          '<p class="section-desc">點擊「🔊 自然發音」播放 1.0 倍速 Google 日文語音（iPhone 靜音模式亦可發聲），或點「🔍 大字出示」螢幕置中放大給日本人看。</p>' +
+          '<input type="search" class="jp-search-box" placeholder="🔍 搜尋中文、日文或情境關鍵字..." value="' + escapeHtml(query || "") + '" />' +
+          '<div class="jp-grid"></div>' +
+          '</div>';
+        var searchInput = panel.querySelector(".jp-search-box");
+        searchInput.addEventListener("input", function () {
+          renderPhraseCategory(cat, this.value);
+        });
+      }
+
+      var grid = panel.querySelector(".jp-grid");
+      grid.innerHTML = matched ? cardsHtml : '<div style="color:#64748b;padding:12px;">找不到符合「' + escapeHtml(query) + '」的句子。</div>';
+
+      var speakBtns = grid.querySelectorAll("[data-jp-speak]");
+      for (var s = 0; s < speakBtns.length; s++) {
+        speakBtns[s].addEventListener("click", function () {
+          var idx = Number(this.getAttribute("data-jp-speak"));
+          speakJapanese(cat.phrases[idx].jp, this);
+        });
+      }
+
+      var zoomBtns = grid.querySelectorAll("[data-jp-zoom]");
+      for (var z = 0; z < zoomBtns.length; z++) {
+        zoomBtns[z].addEventListener("click", function () {
+          var idx = Number(this.getAttribute("data-jp-zoom"));
+          var item = cat.phrases[idx];
+          openJpZoomModal(item.zh, item.jp, item.r);
+        });
+      }
+    }
+
+    function renderAllPhrasebooks() {
+      for (var i = 0; i < jpCategories.length; i++) {
+        renderPhraseCategory(jpCategories[i], "");
+      }
+    }
+
+    function renderAll() {
+      renderTimeline();
+      renderChecklist();
+      renderSeats();
+      renderTransport();
+      renderFood();
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    // Main navigation tabs
+    var navBtns = document.querySelectorAll("#mainNavTabs .nav-btn");
+    for (var nb = 0; nb < navBtns.length; nb++) {
+      navBtns[nb].addEventListener("click", function () {
+        var targetId = this.getAttribute("data-tab");
+        for (var a = 0; a < navBtns.length; a++) navBtns[a].classList.remove("active");
+        this.classList.add("active");
+        var panels = document.querySelectorAll(".tab-panel");
+        for (var p = 0; p < panels.length; p++) {
+          panels[p].classList.toggle("active", panels[p].id === targetId);
+        }
+        autoGrowAll();
+      });
+    }
+
+    // Config changes
+    ["cfgAdults", "cfgStudents", "cfgRate"].forEach(function (id) {
+      document.getElementById(id).addEventListener("change", function () {
+        appState.config.adults = Math.max(0, Number(document.getElementById("cfgAdults").value) || 0);
+        appState.config.students = Math.max(0, Number(document.getElementById("cfgStudents").value) || 0);
+        appState.config.rate = Math.max(0.05, Number(document.getElementById("cfgRate").value) || 0.215);
+        saveState();
+        renderSeats();
+        renderTransport();
+        renderFood();
+      });
+    });
+
+    // Buttons: Checklist / Seats / Transport / Food
+    document.getElementById("btnResetChecklist").addEventListener("click", function () {
+      appState.checklist = {};
+      saveState();
+      renderChecklist();
+      showToast("已重設行前打勾狀態");
+    });
+
+    document.getElementById("btnZoomJrSheet").addEventListener("click", function () {
+      openModal(
+        '<h3 style="margin:0 36px 12px 0;">🎫 JR 指定席官方申請表（出示給站務員）</h3>' +
+        '<div class="jr-sheet-wrap" style="margin-bottom:0;">' + buildJrOfficialTableHtml() + '</div>'
+      );
+    });
+
+    document.getElementById("btnResetSeats").addEventListener("click", function () {
+      appState.seats = JSON.parse(JSON.stringify(defaultSeatData));
+      saveState();
+      renderSeats();
+      renderTimeline();
+      showToast("已恢復預設推薦 6 次指定席劃位");
+    });
+
+    document.getElementById("btnAddTransport").addEventListener("click", function () {
+      var pax = (Number(appState.config.adults) || 2) + (Number(appState.config.students) || 1);
+      appState.transport.push({ day: "Day 1 (1/21)", name: "新增交通項目", pay: "Suica / ICOCA", unit: 0, qty: pax, note: "" });
+      saveState();
+      renderTransport();
+    });
+
+    document.getElementById("btnResetTransport").addEventListener("click", function () {
+      appState.transport = JSON.parse(JSON.stringify(defaultTransportRows));
+      saveState();
+      renderTransport();
+      showToast("已恢復預設交通費清單");
+    });
+
+    document.getElementById("btnAddFood").addEventListener("click", function () {
+      appState.food.push({ day: "Day 1 (1/21)", place: "新增餐廳／商店", cat: "餐費", pay: "日幣現金", amount: 0, note: "" });
+      saveState();
+      renderFood();
+    });
+
+    document.getElementById("btnResetFood").addEventListener("click", function () {
+      appState.food = JSON.parse(JSON.stringify(defaultFoodRows));
+      saveState();
+      renderFood();
+      showToast("已恢復預設餐費與購物清單");
+    });
+
+    // Export / Import JSON
+    document.getElementById("btnExportJson").addEventListener("click", function () {
+      try {
+        var blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "kyushu-trip-2027-backup.json";
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast("✅ 已匯出備份檔 kyushu-trip-2027-backup.json");
+      } catch (e) {
+        showToast("匯出失敗，請重試");
+      }
+    });
+
+    document.getElementById("btnImportJson").addEventListener("click", function () {
+      document.getElementById("importFileInput").click();
+    });
+
+    document.getElementById("importFileInput").addEventListener("change", function (ev) {
+      var file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var parsed = JSON.parse(String(reader.result || ""));
+          appState = normalizeState(parsed);
+          saveState();
+          renderAll();
+          showToast("✅ 備份匯入成功！");
+        } catch (e) {
+          showToast("檔案格式錯誤，請確認為本網頁匯出的 .json 檔");
+        }
+      };
+      reader.readAsText(file);
+      this.value = "";
+    });
+
+    // Collaboration Modal
+    document.getElementById("btnCollabModal").addEventListener("click", function () {
+      var histHtml = (lastRemoteMeta.history && lastRemoteMeta.history.length)
+        ? lastRemoteMeta.history.map(function (h) { return "<li>" + escapeHtml(h) + "</li>"; }).join("")
+        : "<li>尚無雲端編輯紀錄</li>";
+
+      openModal(
+        '<h3 style="margin:0 36px 12px 0;">👥 同行人即時共編與同步分享</h3>' +
+        '<div class="collab-box">' +
+        '<div style="font-size:0.86rem;font-weight:700;margin-bottom:6px;">目前模式：' +
+        (isCloudActive ? '<span style="color:#059669;">🟢 雲端即時多人同步中</span>' : '<span style="color:#1d4ed8;">🔵 本機自動儲存（可用下方同步連結分享進度）</span>') +
+        '</div>' +
+        '<label class="field-label">您的顯示暱稱（讓家人知道誰編輯了）</label>' +
+        '<input type="text" id="inpCollabNick" class="form-input" value="' + escapeHtml(collabProfile.nickname) + '" />' +
+        '<label class="field-label">共編房間代碼（同行人輸入相同代碼即可同步）</label>' +
+        '<input type="text" id="inpCollabRoom" class="form-input" value="' + escapeHtml(collabProfile.roomId) + '" />' +
+        '<div class="action-row" style="margin-top:10px;">' +
+        '<button type="button" class="btn-primary" id="btnSaveCollabProfile">💾 套用暱稱與房間</button>' +
+        '<button type="button" class="btn-outline" id="btnCopyRoomLink">🔗 複製房間邀請連結</button>' +
+        '</div>' +
+        '</div>' +
+        '<div class="collab-box">' +
+        '<div style="font-size:0.88rem;font-weight:800;margin-bottom:4px;">📤 免伺服器同步：一鍵複製「含最新編輯的同步連結」</div>' +
+        '<div style="font-size:0.82rem;color:#475569;margin-bottom:8px;">即使尚未設定 Firebase 金鑰，點此按鈕傳給家人打開，對方的網頁會立刻載入您最新的打勾、指定席與記帳！</div>' +
+        '<button type="button" class="btn-primary" id="btnCopySyncDataUrl">📤 複製含最新編輯的同步連結</button>' +
+        '</div>' +
+        '<div class="collab-box" style="margin-bottom:0;">' +
+        '<div style="font-size:0.82rem;font-weight:700;color:#475569;">近期雲端編輯紀錄：</div>' +
+        '<ul style="margin:6px 0 8px 18px;padding:0;font-size:0.82rem;color:#334155;">' + histHtml + '</ul>' +
+        '<div style="font-size:0.78rem;color:#64748b;">您的識別碼 (UID)：</div>' +
+        '<div class="collab-uid">' + escapeHtml(currentUser ? currentUser.uid : "本機離線模式 (Local)") + '</div>' +
+        '</div>'
+      );
+
+      document.getElementById("btnSaveCollabProfile").addEventListener("click", function () {
+        var nick = (document.getElementById("inpCollabNick").value || "").trim() || "旅伴";
+        var room = (document.getElementById("inpCollabRoom").value || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || "kyushu-2027-family";
+        collabProfile.nickname = nick;
+        collabProfile.roomId = room;
+        saveProfile();
+        updateSyncMetaBanner();
+        if (db && currentUser) subscribeToRoom(room);
+        showToast("✅ 已切換至房間：" + room);
+        closeModal();
+      });
+
+      document.getElementById("btnCopyRoomLink").addEventListener("click", function () {
+        var baseUrl = window.location.href.split("?")[0].split("#")[0];
+        var inviteUrl = baseUrl + "?room=" + encodeURIComponent(collabProfile.roomId);
+        copyTextToClipboard(inviteUrl, "✅ 已複製共編房間連結！");
+      });
+
+      document.getElementById("btnCopySyncDataUrl").addEventListener("click", function () {
+        try {
+          var baseUrl = window.location.href.split("#")[0];
+          var encoded = btoa(unescape(encodeURIComponent(JSON.stringify(appState))));
+          var syncUrl = baseUrl + "#sync=" + encoded;
+          copyTextToClipboard(syncUrl, "✅ 已複製含最新編輯的同步連結，直接貼給家人即可！");
+        } catch (e) {
+          showToast("產生同步連結失敗，請改用「匯出備份 (.json)」");
+        }
+      });
+    });
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(successMsg);
+        }).catch(function () {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("無法自動複製，請手動複製網址");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== INITIALIZE APP ====================
+    renderAll();
+    renderAllPhrasebooks();
+    initCloudCollab();
+  })();
+  </script>
+</body>
+</html>
